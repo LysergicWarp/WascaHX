@@ -335,17 +335,6 @@
 		(uuid "063abb34-a1ca-48f1-b993-09b2f7f07a62")
 	)
 	(embedded_fonts no)
-	(model "${KISYS3DMOD}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.wrl"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
 	(model "${KIPRJMOD}/wasca.pretty/DX07S016JA1R1500--3DModel-STEP-56544.STEP"
 		(offset
 			(xyz 0 0 0)

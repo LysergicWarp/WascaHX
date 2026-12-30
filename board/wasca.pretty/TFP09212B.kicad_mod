@@ -311,7 +311,7 @@
 		(uuid "78b28162-2273-4416-9626-c9cf5d6f5aa1")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/wasca.pretty/TFP09-2-12B.wrl"
+	(model "${KIPRJMOD}/wasca.pretty/TFP09-2-12B.step"
 		(offset
 			(xyz 15.2 0.1 0)
 		)

@@ -5252,7 +5252,7 @@
 			(uuid "e8babb81-1761-481b-9806-0845016c9442")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/wasca.pretty/TFP09-2-12B.wrl"
+		(model "${KIPRJMOD}/wasca.pretty/TFP09-2-12B.step"
 			(offset
 				(xyz 15.2 0.1 0)
 			)
@@ -16593,17 +16593,6 @@
 			(uuid "4e83ab56-0fc2-4247-a6f2-c08f183e83f1")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 		(model "${KIPRJMOD}/wasca.pretty/DX07S016JA1R1500--3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 0 0)
@@ -26687,7 +26676,7 @@
 			(uuid "f88ff446-8caa-4a85-a5e4-b7d971dbabfb")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/LEDs.3dshapes/LED_0805.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26695,7 +26684,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 0)
 			)
 		)
 	)
