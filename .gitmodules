@@ -1,3 +1,7 @@
 [submodule "old/mcu_firmware/STM32CubeF4"]
 	path = old/mcu_firmware/STM32CubeF4
 	url = https://github.com/STMicroelectronics/STM32CubeF4
+[submodule "rig/beetle-saturn"]
+	path = rig/beetle-saturn
+	url = https://github.com/LysergicWarp/beetle-saturn-libretro-cd-block-emulator.git
+	branch = host-cart

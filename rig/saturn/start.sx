@@ -1,0 +1,68 @@
+/* The cartridge image the boot ROM finds at 0x22000000. It copies the first 0x1000 bytes to
+ * 0x06002000, checks the Security Code and the area against its own, runs the Security Code and
+ * comes out behind the area blocks, at 0x06002F00.
+ *
+ * security.bin and areas.bin are cut from a BIOS dump by the Makefile. */
+
+#define IP_BASE 0x06002000
+#define IP_SIZE 0x1000
+#define BOOT_STACK 0x06002000
+
+        .section .ip, "ax"
+        .global ip
+ip:
+        .ascii  "SEGA SEGASATURN "
+        .ascii  "DOSEI           "
+        .ascii  "RIG-00001 "
+        .ascii  "V1.000"
+        .ascii  "20261230"
+        .ascii  "CART-1/1"
+        .ascii  "JTUBKAEL        "
+        .ascii  "J               "
+        .ascii  "TEST RIG START-UP"
+        .org    0xD0, 0x20
+        .org    0xE0, 0
+        .long   IP_SIZE
+        .long   0
+        .long   0                       /* stack pointers: the boot ROM's own */
+        .long   0
+        .long   0                       /* no 1st Read file */
+        .long   0
+        .long   0, 0
+
+        .org    0x100
+        .incbin "security.bin"
+        .org    0xE00
+        .incbin "areas.bin"
+
+/* Moves the start-up program out of the way of what it loads: from the cart, behind this, to
+ * the free space between the BIOS's own work RAM and 0x06002000 */
+        .org    0xF00
+        mov.l   sr_masked, r0
+        ldc     r0, sr
+        mov.l   stack, r15
+        mov.l   from, r1
+        mov.l   to, r2
+        mov.l   end, r3
+1:      mov.l   @r1+, r0
+        mov.l   r0, @r2
+        add     #4, r2
+        cmp/hs  r3, r2
+        bf      1b
+        mov.l   entry, r0
+        jmp     @r0
+        nop
+        .align 2
+sr_masked:
+        .long   0xF0
+stack:
+        .long   BOOT_STACK
+from:
+        .long   0x22000000 + IP_SIZE
+to:
+        .long   boot_start
+end:
+        .long   boot_end
+entry:
+        .long   _boot_main
+        .org    IP_SIZE, 0
