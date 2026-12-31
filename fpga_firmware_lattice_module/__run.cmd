@@ -1,1 +1,0 @@
-copy attosoc.bit F:
