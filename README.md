@@ -187,5 +187,97 @@ Try:
 
 
 
+---
+
+# Test rig
+
+`rig/` holds a separate gateware that lets a PC run programs on a Saturn through the cartridge slot. The PC sends a program over USB and receives its output while the program runs.
+
+The rig has run only in simulation. Its gateware needs an FT2232H USB chip, which the board in `board/` does not have. The pins for this chip in `rig/hdl/rig.lpf` are provisional. The rig does not use the SD card.
+
+## How the rig runs a program
+
+1. At each restart, the FPGA writes a start-up program to cartridge memory. The boot ROM starts it as a cartridge game.
+2. The PC writes a program and its checksum to cartridge memory.
+3. The start-up program copies the PC's program to work RAM. If the checksum matches, it runs the copy.
+4. The PC's program writes its output to a 256 KB ring buffer in cartridge memory. The FPGA sends the output to the PC.
+
+The PC can also read cartridge memory, write to it, and set the cartridge ID. The FPGA carries out these commands without the Saturn, so they still work when a program hangs.
+
+The gateware cannot restart the Saturn. In the simulation, the PC's script restarts it.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `rig/hdl/` | The gateware: the USB link, the commands, and the output stream, around wasca's `sdram_bridge.v` |
+| `rig/cpu/` | The program for the PicoRV32 CPU in the FPGA |
+| `rig/saturn/` | The start-up program and the ring buffer code |
+| `rig/sim/` | The simulation: the PC's script, the test programs, and a model of the USB chip |
+| `rig/image/` | The Dockerfile for the build tools |
+| `rig/beetle-saturn/` | A submodule: [Beetle Saturn][3] with a cartridge type that the simulation supplies |
+
+## Run the simulation
+
+The simulation connects the rig's Verilog to a scripted PC and to Beetle Saturn, which runs the real boot ROM.
+
+You need:
+
+- Docker.
+- GCC 13 for SH. The `Makefile` looks for `sh-elf-gcc` in `/opt/sh1/bin/`. For another location, pass the path and prefix, such as `SH=/usr/local/bin/sh-elf-`.
+- A dump of the US boot ROM, at a path without spaces.
+- A clone of the [CD block emulator][4]. The simulation uses its SH-1 core.
+
+Run steps 1 to 3 in the root of the repository:
+
+1. Fetch Beetle Saturn. It needs LF line endings, so turn off the conversion that Git for Windows makes:
+
+   ```sh
+   git -c core.autocrlf=false submodule update --init rig/beetle-saturn
+   ```
+
+2. Build the two images:
+
+   ```sh
+   docker build --target synth -t dosei/rig-synth rig/image
+   docker build --target place -t dosei/rig-place rig/image
+   ```
+
+3. Create the folder `rig/build/`. The build puts parts of your boot ROM there, so do not share the folder. Git ignores it.
+
+4. In `rig/`, run these commands in order. Mount the whole repository in each container, because the rig uses files from `fpga_firmware_lattice/`.
+
+   | Command | Builds | Runs in |
+   |---|---|---|
+   | `make saturn BIOS=<dump>` | The programs for the Saturn | An environment with GCC for SH |
+   | `make netlist` | The FPGA CPU's program and the synthesized gateware | `dosei/rig-synth` |
+   | `make beetle` | The Beetle Saturn library | Debian 13 with `build-essential`, because `dosei/rig-place` is Debian 13 too |
+   | `make system BIOS=<dump>` | A copy of the boot ROM for Beetle Saturn | Any of these |
+   | `make sim EMULATOR=<clone>` | The simulation | `dosei/rig-place` |
+
+5. In `rig/build/`, start the simulation in `dosei/rig-place`:
+
+   ```sh
+   vvp -M. -mworld rig_tb.vvp +beetle=../beetle-saturn/mednafen_saturn_libretro.so
+   ```
+
+A run takes about two minutes on a recent desktop CPU. If every check passes, the output contains `RESULT 0 checks failed`.
+
+Most of a run is the boot ROM's start-up, which hardly uses the cartridge. Beetle Saturn can continue alone while the Verilog is paused. These arguments control the run:
+
+| Argument | Effect |
+|---|---|
+| `+beetle=<library>` | Uses Beetle Saturn. Without this argument, a smaller stand-in checks the cartridge header as the boot ROM does and runs the programs on an SH-1 core. |
+| `+pause=auto` | Pauses the Verilog when the cartridge has been idle for 300 µs. This is the default. |
+| `+pause=boot` | Pauses the Verilog when the cartridge is idle, but only until the start-up program runs. |
+| `+pause=never` | Never pauses the Verilog. The boot ROM's start-up then takes much longer to simulate. |
+
+The simulation has these limits:
+
+- Beetle Saturn uses a fixed time for each cartridge access, so a program's timing differs from its timing on a console.
+- CD block accesses, the cartridge interrupt, and the sound input do not reach the simulated cartridge.
+
 [1]: https://github.com/ijacquez/libyaul
 [2]: https://github.com/YosysHQ/picorv32
+[3]: https://github.com/LysergicWarp/beetle-saturn-libretro-cd-block-emulator/tree/host-cart
+[4]: https://github.com/LysergicWarp/Sega-Saturn-CDB-Emulator
