@@ -283,7 +283,7 @@ Run steps 1 to 3 in the root of the repository:
    vvp -M. -mworld rig_tb.vvp +beetle=../beetle-saturn/mednafen_saturn_libretro.so
    ```
 
-A run takes about two minutes on a recent desktop CPU. If every check passes, the output contains `RESULT 0 checks failed`.
+A run takes about two minutes on a recent desktop CPU. If every check passes, the output contains `RESULT 0 checks failed`. The exit code of `vvp` is 0 only if every check passes and the output shows `0 timing errors`.
 
 Most of a run is the boot ROM's start-up, which hardly uses the cartridge. Beetle Saturn can continue alone while the Verilog is paused. These arguments control the run:
 
@@ -320,7 +320,7 @@ vvp -M. -mworld rig_tb.vvp +stress=3000
 vvp -M. -mworld small_queue.vvp +stress=2000 +watch +dense +passes=3
 ```
 
-Each run takes less than a minute on a recent desktop CPU. A run passes if its `RESULT` lines show 0 for every `wrong` count and for `timing errors`.
+Each run takes less than a minute on a recent desktop CPU. A run passes if its `RESULT` lines show 0 for every `wrong` count and for `timing errors`. The exit code of `vvp` is 0 only for a run that passes.
 
 These arguments control the game and the PC:
 

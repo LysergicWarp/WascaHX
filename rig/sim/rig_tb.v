@@ -405,11 +405,13 @@ module rig_tb;
                 $display("RESULT game reads, memory busy with %0d: %0d, wrong %0d, latest data %0.1f ns after CS",
                     i, count[i], wrong[i], most[i]);
             compare;
+            bad_game = wrong[0] + wrong[1] + wrong[2] + wrong[3] + bad_memory + bad_copy + bad_start;
             finish = 1'b1;
         end
     endtask
 
     reg asked = 0;
+    integer bad_host, bad_game = 0;
 
     initial begin
         if (!$value$plusargs("stress=%d", stress))
@@ -436,11 +438,12 @@ module rig_tb;
     always #200 begin
         $host_tick(script, saturn_reset_n, stall, asked);
         if (asked || finish) begin
-            $host_summary;
+            $host_summary(bad_host);
             if (stress == 0)
                 $display("RESULT Saturn reads: %0d, latest data %0.1f ns after CS", reads, slowest);
             $display("RESULT USB chip: %0d timing errors, %0d flushes", chip.errors, chip.flushes);
-            $finish;
+            // vvp's exit code. The queue's lost writes do not count, the monitor repairs them
+            $finish_and_return(((bad_host === 0) && (bad_game === 0) && (chip.errors === 0)) ? 0 : 1);
         end
     end
 

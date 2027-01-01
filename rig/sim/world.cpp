@@ -800,8 +800,13 @@ PLI_INT32 host_copy(PLI_BYTE8 *)
     return 0;
 }
 
+bool summarised = false;
+
+// Gives the test bench the number of failures
 PLI_INT32 host_summary(PLI_BYTE8 *)
 {
+    summarised = true;
+    put(arguments()[0], uint32_t(failures + pc.flood_errors));
     say("RESULT monitor: %llu writes and %llu blocks came, %.2f MB/s over the whole run", (unsigned long long)pc.writes,
         (unsigned long long)pc.blocks, double(pc.received) / (now_us() - flood_start));
     if (pc.flood_checks)
@@ -853,8 +858,20 @@ void add(const char *name, PLI_INT32 (*call)(PLI_BYTE8 *))
     vpi_register_systf(&data);
 }
 
+// A run that ends before the summary has not made all its checks. Its exit code would be 0
+PLI_INT32 ended(s_cb_data *)
+{
+    if (!summarised)
+        vpip_set_return_value(1);
+    return 0;
+}
+
 void start()
 {
+    s_cb_data at_end{};
+    at_end.reason = cbEndOfSimulation;
+    at_end.cb_rtn = ended;
+    vpi_register_cb(&at_end);
     add("$host_next", host_next);
     add("$host_take", host_take);
     add("$host_tick", host_tick);
