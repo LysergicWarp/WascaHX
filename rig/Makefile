@@ -108,9 +108,11 @@ $(OUT)/system/mpr-17933.bin: $(BIOS)
 	mkdir -p $(@D)
 	cp '$(BIOS)' $@
 
+# For a -7 FPGA. Wasca's v1.10 board has the slower -6.
+# Without --parallel-refine, which gives a seed another placement each time
 $(OUT)/seed_$(SEED).config: $(OUT)/rig.json hdl/rig.lpf
-	nextpnr-ecp5 --speed 6 --seed $(SEED) --json $(OUT)/rig.json --lpf hdl/rig.lpf --textcfg $@ \
-	    --25k --freq 145 --package CABGA256 --parallel-refine > $(OUT)/seed_$(SEED).log 2>&1
+	nextpnr-ecp5 --speed 7 --seed $(SEED) --json $(OUT)/rig.json --lpf hdl/rig.lpf --textcfg $@ \
+	    --25k --freq 145 --package CABGA256 > $(OUT)/seed_$(SEED).log 2>&1
 
 place: $(OUT)/seed_$(SEED).config
 
