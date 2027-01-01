@@ -298,20 +298,34 @@ module rig_tb;
         end
     endfunction
 
-    reg settled;
+    reg settled, stuck;
+    integer to_send, least; // writes and blocks. The game is over, so there can only be fewer
+    realtime fewer;
     integer bad_memory, bad_copy, bad_start;
     reg [15:0] copied;
 
-    // Waits until the monitor has nothing left to send, then holds the PC's copy against the memory
+    // Waits until the monitor has nothing left to send, or has not got further for 5 ms. Then holds the
+    // PC's copy against the memory
     task compare;
         begin
             settled = 0;
-            while (!settled) begin
-                #20000 settled = (uut.core.ram_monitor.used == 0) && (uut.core.ram_monitor.repair == 0)
-                    && (uut.core.ram_monitor.state == 0) && !uut.core.ram_monitor.marking;
-                for (i = 0; (i < 16384) && settled; i = i + 1)
-                    settled = !uut.core.ram_monitor.marks[i];
+            stuck = 0;
+            least = 32'h7fffffff;
+            fewer = $realtime;
+            while (!settled && !stuck) begin
+                #20000 to_send = uut.core.ram_monitor.used;
+                for (i = 0; i < 16384; i = i + 1)
+                    to_send = to_send + uut.core.ram_monitor.marks[i];
+                settled = (to_send === 0) && (uut.core.ram_monitor.repair === 0)
+                    && (uut.core.ram_monitor.state === 0) && (uut.core.ram_monitor.marking === 0);
+                if (to_send < least) begin
+                    least = to_send;
+                    fewer = $realtime;
+                end
+                stuck = !settled && ($realtime - fewer > 5_000_000.0);
             end
+            if (stuck)
+                $display("RESULT the monitor did not finish, %0d writes and blocks left", to_send);
             #20000;
             bad_memory = 0;
             bad_copy = 0;
@@ -405,7 +419,7 @@ module rig_tb;
                 $display("RESULT game reads, memory busy with %0d: %0d, wrong %0d, latest data %0.1f ns after CS",
                     i, count[i], wrong[i], most[i]);
             compare;
-            bad_game = wrong[0] + wrong[1] + wrong[2] + wrong[3] + bad_memory + bad_copy + bad_start;
+            bad_game = wrong[0] + wrong[1] + wrong[2] + wrong[3] + bad_memory + bad_copy + bad_start + stuck;
             finish = 1'b1;
         end
     endtask

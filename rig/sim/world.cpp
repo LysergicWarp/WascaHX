@@ -521,6 +521,7 @@ class Pc
         const Bytes pattern = random_bytes(1024);
         check(write(0x02200000, pattern), "memory for the reads meanwhile");
         const double from = now_us();
+        double last_block = from;
         uint32_t x = 0x12345678;
         int blocks = 0, commands_run = 0, bad_commands = 0;
         double slowest = 0;
@@ -549,7 +550,9 @@ class Pc
                     good = long_at(r.data, 4 + 4 * i) == x;
                 }
                 ++blocks;
+                last_block = now_us();
             }
+            good = good && now_us() - last_block < 20000; // the program may have stopped
             if (with_stall && blocks == 3 && !stalled)
             {
                 stalled = true;
@@ -603,6 +606,11 @@ void Pc::functions()
     saturn_runs = true;
     check(record(r, saturn().start_us) && r.kind == 1 && long_at(r.data, 0) == 1 && long_at(r.data, 4) == 0,
           "the start-up program is alive");
+    if (!alive) // every step from here would wait for it in vain
+    {
+        done = true;
+        return;
+    }
     check(record(r) && r.kind == 3, "a program with a wrong sum is refused");
 
     give(program);
@@ -623,6 +631,11 @@ void Pc::functions()
     saturn_runs = true;
     check(record(r, saturn().start_us) && r.kind == 1 && long_at(r.data, 4) == 3,
           "alive again, and says the last program never returned");
+    if (!alive)
+    {
+        done = true;
+        return;
+    }
     end = now_us() + 300;
     wait_for([&] { return now_us() > end; }, 400);
     check(records.empty(), "the hung program is not started again");
