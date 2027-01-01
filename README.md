@@ -244,7 +244,7 @@ The simulation connects the rig's Verilog to a scripted PC and to Beetle Saturn,
 You need:
 
 - Docker.
-- A dump of the US boot ROM, at a path without spaces.
+- A dump of the US boot ROM, at a path without spaces. [Run without a boot ROM dump](#run-without-a-boot-rom-dump) describes the simulation that does not need one.
 - A clone of the [CD block emulator][4]. The simulation uses its SH-1 core.
 
 Run steps 1 to 3 in the root of the repository:
@@ -298,6 +298,16 @@ The simulation has these limits:
 
 - Beetle Saturn uses a fixed time for each cartridge access, so a program's timing differs from its timing on a console.
 - CD block accesses, the cartridge interrupt, and the sound input do not reach the simulated cartridge.
+
+### Run without a boot ROM dump
+
+Without a dump, the simulation can use the stand-in, but not Beetle Saturn. In the steps above, make these changes:
+
+- Skip step 1, `make beetle`, and `make system`.
+- In place of `make saturn BIOS=<dump>`, run `make blank` and then `make saturn`.
+- In step 5, leave out `+beetle`.
+
+`make blank` puts zeros in place of the parts that the build takes from the dump. One of them is Sega's Security Code, so a real boot ROM does not start this build.
 
 ## Simulate a game on a RAM cartridge
 
