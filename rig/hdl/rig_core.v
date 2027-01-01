@@ -131,13 +131,21 @@ module rig_core (
         .out_taken(rx_taken)
     );
 
-    // One packet at a time goes out. The two sources take turns when both wait, so a command's
-    // reply is behind one packet of the stream at most.
-    wire [1:0] tx_want, tx_end, tx_source_valid;
-    wire [7:0] tx_source_data [0:1];
-    reg [1:0] tx_grant;
-    reg tx_last;
-    wire tx_pick = tx_grant[1];
+    // One packet at a time goes out. The three sources (commands, stream, monitor) take turns when
+    // more than one waits, so a command's reply is behind two packets at most.
+    wire [2:0] tx_want, tx_end, tx_source_valid;
+    wire [7:0] tx_source_data [0:2];
+    reg [2:0] tx_grant;
+    reg [1:0] tx_last;
+    wire [1:0] tx_pick = tx_grant[2:1];
+
+    reg [1:0] tx_next;
+    always @*
+        case (tx_last)
+            2'd0: tx_next = tx_want[1] ? 2'd1 : tx_want[2] ? 2'd2 : 2'd0;
+            2'd1: tx_next = tx_want[2] ? 2'd2 : tx_want[0] ? 2'd0 : 2'd1;
+            default: tx_next = tx_want[0] ? 2'd0 : tx_want[1] ? 2'd1 : 2'd2;
+        endcase
 
     byte_fifo tx_fifo (
         .clock(clock),
@@ -163,13 +171,9 @@ module rig_core (
     always @(posedge clock) begin
         flush <= 0;
         if (tx_grant == 0) begin
-            if (tx_want[0] && (!tx_want[1] || tx_last)) begin
-                tx_grant <= 2'b01;
-                tx_last <= 0;
-            end
-            else if (tx_want[1]) begin
-                tx_grant <= 2'b10;
-                tx_last <= 1'b1;
+            if (tx_want != 0) begin
+                tx_grant <= 3'd1 << tx_next;
+                tx_last <= tx_next;
             end
         end
         else if (|(tx_end & tx_grant))
@@ -185,14 +189,19 @@ module rig_core (
 
     // ---- Cart memory ----
 
-    wire [2:0] mem_request, mem_write, mem_done;
-    wire [24:0] mem_address [0:2];
+    wire [3:0] mem_request, mem_write, mem_done;
+    wire [24:0] mem_address [0:3];
     wire [15:0] mem_data [0:2];
     wire [15:0] mem_read_data;
     wire bridge_select, bridge_write, bridge_ack;
     wire [24:0] bridge_address;
     wire [15:0] bridge_data;
     wire [31:0] bridge_read_data;
+    wire monitor_on, monitor_start;
+    wire game_write_toggle;
+    wire [24:1] game_write_address;
+    wire [15:0] game_write_data;
+    wire [1:0] game_write_strobes;
 
     mem_arbiter arbiter (
         .clock(clock),
@@ -201,6 +210,7 @@ module rig_core (
         .address_0(mem_address[0]),
         .address_1(mem_address[1]),
         .address_2(mem_address[2]),
+        .address_3(mem_address[3]),
         .data_0(mem_data[0]),
         .data_1(mem_data[1]),
         .data_2(mem_data[2]),
@@ -232,7 +242,31 @@ module rig_core (
         .mem_done(mem_done[0]),
         .mem_read_data(mem_read_data),
         .status(status),
-        .cart_id(cart_id)
+        .cart_id(cart_id),
+        .monitor_on(monitor_on),
+        .monitor_start(monitor_start)
+    );
+
+    assign mem_write[3] = 1'b0;
+
+    monitor ram_monitor (
+        .clock(clock),
+        .on(monitor_on),
+        .start(monitor_start),
+        .write_toggle(game_write_toggle),
+        .write_address(game_write_address),
+        .write_data(game_write_data),
+        .write_strobes(game_write_strobes),
+        .tx_want(tx_want[2]),
+        .tx_grant(tx_grant[2]),
+        .tx_data(tx_source_data[2]),
+        .tx_valid(tx_source_valid[2]),
+        .tx_ready(tx_room),
+        .tx_end(tx_end[2]),
+        .mem_request(mem_request[3]),
+        .mem_address(mem_address[3]),
+        .mem_done(mem_done[3]),
+        .mem_read_data(mem_read_data)
     );
 
     stream saturn_stream (
@@ -386,6 +420,10 @@ module rig_core (
 
         .saturn_reset(saturn_reset),
         .reset(!running),
+        .game_write_toggle(game_write_toggle),
+        .game_write_address(game_write_address),
+        .game_write_data(game_write_data),
+        .game_write_strobes(game_write_strobes),
         .sdram_debug()
     );
 

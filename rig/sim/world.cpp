@@ -342,8 +342,39 @@ class Pc
             stream_bytes(packet.data);
         else if (packet.what == 0x91)
             ++restarts;
+        else if (packet.what == 0x92)
+            game_writes(packet.data);
+        else if (packet.what == 0x93)
+        {
+            const size_t block = size_t(packet.data[0]) << 8 | packet.data[1];
+            std::copy(packet.data.begin() + 2, packet.data.end(), copy.begin() + long(block * 256));
+            ++blocks;
+        }
         else
             packets.push_back(packet);
+    }
+
+    // The RAM cartridge's 4 MB as the monitor tells it (monitor.v). The PC knows nothing of it at first.
+    Bytes copy = Bytes(0x400000, 0x5a);
+    uint64_t writes = 0, blocks = 0;
+
+    void game_writes(const Bytes &data)
+    {
+        for (size_t i = 0; i + 5 <= data.size(); i += 5, ++writes)
+        {
+            const size_t at = size_t(data[i] & 0x1f) << 17 | size_t(data[i + 1]) << 9 | size_t(data[i + 2]) << 1;
+            if (!(data[i] & 0x40))
+                copy[at] = data[i + 3];
+            if (!(data[i] & 0x20))
+                copy[at + 1] = data[i + 4];
+        }
+    }
+    // The cartridge's monitor and nothing else
+    void watch()
+    {
+        send(4, 0, 3, {0, 0, 0, 1});
+        wait_for([&] { return now_us() > 300; }, 400); // the memory is initialised by then
+        saturn_runs = true;
     }
 
     void functions();
@@ -619,6 +650,8 @@ void Pc::flood()
         memory[0x02010000 + i * 0x31000] = random_bytes(256);
         write(0x02010000 + i * 0x31000, memory[0x02010000 + i * 0x31000]);
     }
+    Bytes none;
+    check(reply(0x84, send(4, 0, 3, {0, 0, 0, 1}), 0, none), "monitor started");
     saturn_runs = true;
     for (;;)
     {
@@ -737,6 +770,9 @@ PLI_INT32 host_tick(PLI_BYTE8 *)
         case 1:
             pc.thread.start([] { pc.flood(); });
             break;
+        case 3:
+            pc.thread.start([] { pc.watch(); });
+            break;
         default:
             break;
         }
@@ -755,8 +791,19 @@ PLI_INT32 host_tick(PLI_BYTE8 *)
     return 0;
 }
 
+// A word of the PC's copy, as the bus would have it
+PLI_INT32 host_copy(PLI_BYTE8 *)
+{
+    const auto args = arguments();
+    const size_t at = get(args[0]) & 0x3ffffe;
+    put(args[1], uint32_t(pc.copy[at] << 8 | pc.copy[at + 1]));
+    return 0;
+}
+
 PLI_INT32 host_summary(PLI_BYTE8 *)
 {
+    say("RESULT monitor: %llu writes and %llu blocks came, %.2f MB/s over the whole run", (unsigned long long)pc.writes,
+        (unsigned long long)pc.blocks, double(pc.received) / (now_us() - flood_start));
     if (pc.flood_checks)
     {
         const double time = now_us() - flood_start;
@@ -811,6 +858,7 @@ void start()
     add("$host_next", host_next);
     add("$host_take", host_take);
     add("$host_tick", host_tick);
+    add("$host_copy", host_copy);
     add("$host_summary", host_summary);
     add("$saturn_reset", saturn_reset);
     add("$saturn_next", saturn_next);

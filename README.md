@@ -206,14 +206,28 @@ The PC can also read cartridge memory, write to it, and set the cartridge ID. Th
 
 The gateware cannot restart the Saturn. In the simulation, the PC's script restarts it.
 
+## Monitor a RAM cartridge
+
+The monitor keeps a copy of a RAM cartridge's memory on the PC. It covers the 4 MB from `0x22400000` to `0x227FFFFF` and needs no code on the Saturn.
+
+1. The PC writes 1 to register 3 to start the monitor.
+2. The FPGA sends the 4 MB to the PC in blocks of 256 bytes.
+3. The FPGA also sends each write that the Saturn makes to this memory.
+
+The writes wait for USB in a queue of 16,384. If the queue is full, the FPGA drops the write and sends its whole block later. The PC's copy of the block is out of date until then, and the FPGA does not report it.
+
+A game sets its own bus timing for a RAM cartridge, so its reads cannot wait for the PC's traffic. `rig/hdl/sdram_bridge.v` is therefore a changed copy of wasca's bridge. While the Saturn's read strobe is low, the bridge holds back the PC's accesses and the memory refreshes. They run right after a Saturn access instead.
+
+The comments at the top of `commands.v`, `monitor.v`, and `sdram_bridge.v` in `rig/hdl/` describe the commands, the monitor's packets, and the changes to the bridge.
+
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `rig/hdl/` | The gateware: the USB link, the commands, and the output stream, around wasca's `sdram_bridge.v` |
+| `rig/hdl/` | The gateware: the USB link, the commands, the output stream, and the RAM cartridge monitor, around a changed copy of wasca's `sdram_bridge.v` |
 | `rig/cpu/` | The program for the PicoRV32 CPU in the FPGA |
 | `rig/saturn/` | The start-up program and the ring buffer code |
-| `rig/sim/` | The simulation: the PC's script, the test programs, and a model of the USB chip |
+| `rig/sim/` | The simulation: the PC's script, the test programs, a simulated game, and a model of the USB chip |
 | `rig/image/` | The Dockerfile for the build tools |
 | `rig/beetle-saturn/` | A submodule: [Beetle Saturn][3] with a cartridge type that the simulation supplies |
 
@@ -276,6 +290,38 @@ The simulation has these limits:
 
 - Beetle Saturn uses a fixed time for each cartridge access, so a program's timing differs from its timing on a console.
 - CD block accesses, the cartridge interrupt, and the sound input do not reach the simulated cartridge.
+
+## Simulate a game on a RAM cartridge
+
+The game tests replace the Saturn with a simulated game. The game fills 4096 words of the RAM cartridge, then reads and writes them in random order. At the end, the simulation compares the cartridge memory and the PC's copy with the words that the game wrote.
+
+`make sim` builds two versions of the simulation. In `rig_tb.vvp`, the monitor has its real queue. In `small_queue.vvp`, the queue holds only 256 writes, so it overflows. Run either one in `rig/build/`, in `dosei/rig-place`:
+
+```sh
+vvp -M. -mworld rig_tb.vvp +stress=3000
+vvp -M. -mworld small_queue.vvp +stress=2000 +watch +dense +passes=3
+```
+
+Each run takes less than a minute on a recent desktop CPU. A run passes if its `RESULT` lines show 0 for every `wrong` count and for `timing errors`.
+
+These arguments control the game and the PC:
+
+| Argument | Effect |
+|---|---|
+| `+stress=<n>` | Runs the game instead of the Saturn. The game makes `<n>` random accesses after it fills its words. |
+| `+watch` | The PC only starts the monitor and receives its data. Without this argument, the PC also reads and writes cartridge memory during the whole run. |
+| `+cs=<ns>` | Sets how long chip select stays low in each access. The default is 150. |
+| `+lead=<ns>` | Sets how long before chip select the read strobe falls. The default is 35 and the maximum is 50. |
+| `+passes=<n>` | Sets how many times the game fills its words. The default is 1. |
+| `+pace=<ns>` | Sets the time from one write to the next while the game fills its words. Without this argument, chip select is high for 59 to 83 ns between writes. |
+| `+dense` | Places the words next to each other. Without this argument, they are spread over the 4 MB. |
+| `+seed=<n>` | Selects the random data and accesses. The default is 1. |
+
+The game tests have these limits:
+
+- The game's bus signals have the timing of CD block accesses. The timing of the read strobe on a cartridge access is unknown.
+- A write's data reaches the bus 50 ns after chip select. This time is an assumption.
+- The monitor sends 16 KB at the start, not the whole 4 MB.
 
 [1]: https://github.com/ijacquez/libyaul
 [2]: https://github.com/YosysHQ/picorv32

@@ -11,6 +11,9 @@
 //   4 write register  4 bytes follow. The address is the register's number.
 //   5 read register   the reply holds 4 bytes
 //
+// Registers: 0 the version, 1 the status (rig_core.v), 2 the cartridge ID, 3 the RAM cartridge's
+// monitor (monitor.v), write only.
+//
 // A packet back is 4 bytes and its data: 80h + what (1), the tag (1), the data's size in bytes (2).
 // FFh stands for a command that is not known.
 //
@@ -38,7 +41,11 @@ module commands (
     input wire [15:0] mem_read_data,
 
     input wire [31:0] status,
-    output reg [15:0] cart_id
+    output reg [15:0] cart_id,
+
+    // Register 3: 1 starts the monitor (again), 0 stops it
+    output reg monitor_on,
+    output reg monitor_start
 );
 
     localparam [31:0] VERSION = 32'h52494701; // "RIG", 1
@@ -89,6 +96,8 @@ module commands (
         reply_size = 0;
         from_memory = 0;
         cart_id = 16'hffff;
+        monitor_on = 0;
+        monitor_start = 0;
     end
 
     wire [24:0] word_address = {address[26], address[24:1]};
@@ -149,7 +158,8 @@ module commands (
         endcase
     end
 
-    always @(posedge clock)
+    always @(posedge clock) begin
+        monitor_start <= 0;
         case (state)
             IDLE:
                 if (rx_valid && (rx_data != 0)) begin
@@ -230,6 +240,10 @@ module commands (
             SET_REGISTER: begin
                 if (address[1:0] == 2'd2)
                     cart_id <= value[15:0];
+                if (address[1:0] == 2'd3) begin
+                    monitor_on <= value[0];
+                    monitor_start <= value[0];
+                end
                 index <= 0;
                 state <= REPLY;
             end
@@ -276,5 +290,6 @@ module commands (
             default:
                 state <= IDLE;
         endcase
+    end
 
 endmodule

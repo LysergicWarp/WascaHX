@@ -25,8 +25,8 @@ RV := riscv64-unknown-elf-
 RV_FLAGS := -march=rv32i -mabi=ilp32 -std=gnu23 -Os -ffreestanding -nostdlib -Wall -Wextra -Werror
 
 RIG_HDL := hdl/rig_top.v hdl/rig_core.v hdl/usb_fifo.v hdl/byte_fifo.v hdl/mem_arbiter.v \
-	hdl/block_reader.v hdl/commands.v hdl/stream.v
-WASCA_HDL := $(addprefix $(WASCA)/,picorv32.v pulsesync.v sdram_bridge.v sniff_fifo.v)
+	hdl/block_reader.v hdl/commands.v hdl/stream.v hdl/monitor.v hdl/sdram_bridge.v
+WASCA_HDL := $(addprefix $(WASCA)/,picorv32.v pulsesync.v sniff_fifo.v)
 
 ifneq ($(wildcard $(BEETLE)/mednafen/ss/cart/host.h),)
 BEETLE_SOURCE := sim/beetle.cpp
@@ -39,7 +39,7 @@ endif
 saturn: $(OUT)/boot.bin $(OUT)/payload.bin $(OUT)/hang.bin
 system: $(OUT)/system/mpr-17933.bin
 netlist: $(OUT)/rig.json
-sim: $(OUT)/rig_tb.vvp $(OUT)/world.vpi
+sim: $(OUT)/rig_tb.vvp $(OUT)/small_queue.vvp $(OUT)/world.vpi
 
 $(OUT)/security.bin $(OUT)/areas.bin &: $(BIOS)
 	dd if='$(BIOS)' of=$(OUT)/security.bin status=none iflag=skip_bytes,count_bytes skip=25088 count=3328
@@ -81,6 +81,10 @@ $(OUT)/sdram_model.v: $(WASCA)/mt48lc16m16a2.v
 
 $(OUT)/rig_tb.vvp: sim/rig_tb.v sim/ft2232h.v sim/parts.v $(RIG_HDL) $(WASCA_HDL) $(OUT)/sdram_model.v
 	iverilog -g2012 -s rig_tb -I $(WASCA) -o $@ $^
+
+# The same with a monitor queue of 256 writes, which overflows
+$(OUT)/small_queue.vvp: sim/rig_tb.v sim/ft2232h.v sim/parts.v $(RIG_HDL) $(WASCA_HDL) $(OUT)/sdram_model.v
+	iverilog -g2012 -s rig_tb -DQUEUE_BITS=8 -I $(WASCA) -o $@ $^
 
 $(OUT)/world.vpi: sim/world.cpp $(BEETLE_SOURCE) $(EMULATOR)/src/cpu/sh1.cpp $(EMULATOR)/src/cpu/instructions.cpp \
     $(EMULATOR)/src/state.cpp sim/saturn.h

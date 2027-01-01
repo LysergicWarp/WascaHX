@@ -6,8 +6,10 @@
 // +beetle=CORE puts Beetle Saturn in its place, +pause=auto|boot|never says when Beetle may go on
 // without this (world.cpp).
 // +stress=N replaces it with N accesses in the 4 MB RAM cartridge's range, CS low for +cs ns
-// (150 by default), while the PC moves data both ways without a pause, or none with +quiet.
-// +seed=N gives another run.
+// (150 by default), while the PC moves data both ways without a pause, or only watches with +watch.
+// +seed=N gives another run. The read strobe falls +lead ns before CS (35 by default).
+// First come +passes times 4096 writes (1 by default), back to back or one every +pace ns, over the
+// whole 4 MB or with +dense one after the other. At the end the PC's copy is held against the memory.
 module rig_tb;
 
     reg clk_25 = 0;
@@ -205,42 +207,188 @@ module rig_tb;
     real most [0:3];
     always @(posedge uut.core.bridge.sdram_abus_pending)
         #0.1 busy = uut.core.bridge.sdram_mode[6] ? 0
-            : (uut.core.bridge.sdram_mode[7] || uut.core.bridge.sdram_mode[8]) ? 1
+            : uut.core.bridge.sdram_mode[8] ? 1
             : (uut.core.bridge.sdram_mode[12] || uut.core.bridge.sdram_mode[13]
                 || uut.core.bridge.sdram_mode[14]) ? 2 : 3;
 
     reg [15:0] shadow [0:4095];
     reg [11:0] slot;
-    integer i, seed;
+    integer i, seed, lead, passes, pass, pace, gap;
+    reg dense;
 
-    // 4096 words over the whole 4 MB, in every bank and many rows
+    // 4096 words over the whole 4 MB, in every bank and many rows, or one after the other
     function [31:0] place(input [11:0] n);
-        place = 32'h02400000 + {10'd0, n[10:1], 1'b0, n[11], n[0], 8'd0, 1'b0} + {24'd0, n[7:1], 1'b0};
+        place = dense ? 32'h02400000 + {19'd0, n, 1'b0}
+            : 32'h02400000 + {10'd0, n[10:1], 1'b0, n[11], n[0], 8'd0, 1'b0} + {24'd0, n[7:1], 1'b0};
     endfunction
+
+    // The bus as srg320's captures show it for the CD block. Reads: the strobe falls lead ns before CS
+    // and rises 35 ns after it, and stays low between the words of a run. Writes: the strobes go with
+    // CS. high is the time CS has been high. A write's data comes 50 ns after CS (not in the captures).
+    integer spent;
+    task access(input reading, input [31:0] where, input [15:0] value, input [1:0] strobes, input integer high);
+        begin
+            spent = 5;
+            if (!abus_read && !(reading && (high < 90))) begin
+                #35 abus_read = 1'b1;
+                spent = 40;
+            end
+            #5 abus_address = where[24:1];
+            if (reading && abus_read) begin
+                #(high - spent - lead) abus_read = 0;
+                #(lead);
+            end
+            else
+                #(high - spent);
+            abus_chipselect = 3'b110;
+            fell = $realtime;
+            if (reading)
+                #(cs_low);
+            else begin
+                abus_write = strobes;
+                abus_out = 16'hxxxx;
+                abus_drive = 1'b1;
+                #50 abus_out = value;
+                #(cs_low - 50);
+            end
+            in_value = abus_data;
+            late = changed - fell;
+            abus_chipselect = 3'b111;
+            abus_write = 2'b11;
+            abus_drive = 0;
+        end
+    endtask
+
+    // ---- The monitor ----
+
+    `ifdef QUEUE_BITS
+    defparam uut.core.ram_monitor.DEPTH_BITS = `QUEUE_BITS;
+    `endif
+    // 16 KB to send at the start, all 4 MB would take 0.6 s
+    defparam uut.core.ram_monitor.LAST_MARKED = 14'd63;
+
+    integer lost = 0, deepest = 0;
+    always @(posedge uut.core.ram_monitor.clock) begin
+        if (uut.core.ram_monitor.lost)
+            lost = lost + 1;
+        if (uut.core.ram_monitor.used > deepest)
+            deepest = uut.core.ram_monitor.used;
+    end
+
+    integer refreshes = 0;
+    real refreshed = 0, longest = 0;
+    always @(posedge uut.core.bridge.sdram_mode[8]) begin
+        if ((refreshes != 0) && ($realtime - refreshed > longest))
+            longest = $realtime - refreshed;
+        refreshed = $realtime;
+        refreshes = refreshes + 1;
+    end
+
+    // A word of the game's memory, straight from the chip
+    function [15:0] stored(input [31:0] where);
+        reg [15:0] w;
+        begin
+            case (where[11:10])
+                2'd0: w = sdram_1.Bank0[{where[24:12], where[9:1]}];
+                2'd1: w = sdram_1.Bank1[{where[24:12], where[9:1]}];
+                2'd2: w = sdram_1.Bank2[{where[24:12], where[9:1]}];
+                default: w = sdram_1.Bank3[{where[24:12], where[9:1]}];
+            endcase
+            stored = {w[7:0], w[15:8]};
+        end
+    endfunction
+
+    reg settled;
+    integer bad_memory, bad_copy, bad_start;
+    reg [15:0] copied;
+
+    // Waits until the monitor has nothing left to send, then holds the PC's copy against the memory
+    task compare;
+        begin
+            settled = 0;
+            while (!settled) begin
+                #20000 settled = (uut.core.ram_monitor.used == 0) && (uut.core.ram_monitor.repair == 0)
+                    && (uut.core.ram_monitor.state == 0) && !uut.core.ram_monitor.marking;
+                for (i = 0; (i < 16384) && settled; i = i + 1)
+                    settled = !uut.core.ram_monitor.marks[i];
+            end
+            #20000;
+            bad_memory = 0;
+            bad_copy = 0;
+            bad_start = 0;
+            for (i = 0; i < 4096; i = i + 1) begin
+                $host_copy(place(i), copied);
+                if (stored(place(i)) !== shadow[i])
+                    bad_memory = bad_memory + 1;
+                if (copied !== shadow[i])
+                    bad_copy = bad_copy + 1;
+            end
+            for (i = 0; i < 8192; i = i + 1) begin
+                $host_copy(32'h02400000 + 2 * i, copied);
+                if (copied !== stored(32'h02400000 + 2 * i))
+                    bad_start = bad_start + 1;
+            end
+            $display("RESULT the game's 4096 words: %0d wrong in memory, %0d wrong in the PC's copy", bad_memory, bad_copy);
+            $display("RESULT the 8192 words sent at the start: %0d wrong in the PC's copy", bad_start);
+            $display("RESULT queue: %0d writes lost, %0d the most waiting", lost, deepest);
+            $display("RESULT refreshes: %0d, the longest gap %0.1f us", refreshes, longest / 1000.0);
+        end
+    endtask
 
     task game;
         begin
             if (!$value$plusargs("seed=%d", seed))
                 seed = 1;
+            if (!$value$plusargs("lead=%d", lead))
+                lead = 35;
+            if (!$value$plusargs("passes=%d", passes))
+                passes = 1;
+            if (!$value$plusargs("pace=%d", pace))
+                pace = 0;
+            dense = $test$plusargs("dense");
             for (i = 0; i < 4; i = i + 1) begin
                 count[i] = 0;
                 wrong[i] = 0;
                 most[i] = 0;
             end
-            wait (saturn_reset_n);
-            for (i = 0; i < 4096; i = i + 1) begin
-                shadow[i] = $random(seed);
-                bus_write(place(i), cs_low, shadow[i], 2'b00);
-                #($urandom(seed) % 40);
+            // What is there before the PC connects
+            for (i = 0; i < 2048; i = i + 1) begin
+                sdram_1.Bank0[{11'h100, i[10:0]}] = $random(seed);
+                sdram_1.Bank1[{11'h100, i[10:0]}] = $random(seed);
+                sdram_1.Bank2[{11'h100, i[10:0]}] = $random(seed);
+                sdram_1.Bank3[{11'h100, i[10:0]}] = $random(seed);
             end
+            wait (saturn_reset_n);
+            for (pass = 0; pass < passes; pass = pass + 1)
+                for (i = 0; i < 4096; i = i + 1) begin
+                    shadow[i] = $random(seed);
+                    access(0, place(i), shadow[i], 2'b00, (pace != 0) ? pace - cs_low : 59 + $urandom(seed) % 25);
+                end
+            $display("RESULT filled by %0.1f us, %0d writes lost, %0d waiting", $realtime / 1000.0, lost,
+                uut.core.ram_monitor.used);
             for (i = 0; i < stress; i = i + 1) begin
                 slot = $random(seed);
+                // From back to back up to a CPU's pace
+                gap = 59 + $urandom(seed) % ((i & 1024) ? 700 : 25);
                 if ($urandom(seed) % 4 == 0) begin
-                    shadow[slot] = $random(seed);
-                    bus_write(place(slot), cs_low, shadow[slot], 2'b00);
+                    out_value = $random(seed);
+                    case ($urandom(seed) % 4)
+                        0: begin
+                            shadow[slot][15:8] = out_value[15:8];
+                            access(0, place(slot), out_value, 2'b01, gap);
+                        end
+                        1: begin
+                            shadow[slot][7:0] = out_value[7:0];
+                            access(0, place(slot), out_value, 2'b10, gap);
+                        end
+                        default: begin
+                            shadow[slot] = out_value;
+                            access(0, place(slot), out_value, 2'b00, gap);
+                        end
+                    endcase
                 end
                 else begin
-                    bus_read(place(slot), cs_low, in_value);
+                    access(1, place(slot), 16'd0, 2'b11, gap);
                     count[busy] = count[busy] + 1;
                     if (in_value !== shadow[slot]) begin
                         wrong[busy] = wrong[busy] + 1;
@@ -251,12 +399,12 @@ module rig_tb;
                     else if (late > most[busy])
                         most[busy] = late;
                 end
-                // From back to back up to a CPU's pace
-                #($urandom(seed) % ((i & 1024) ? 700 : 40));
             end
+            #35 abus_read = 1'b1;
             for (i = 0; i < 4; i = i + 1)
                 $display("RESULT game reads, memory busy with %0d: %0d, wrong %0d, latest data %0.1f ns after CS",
                     i, count[i], wrong[i], most[i]);
+            compare;
             finish = 1'b1;
         end
     endtask
@@ -269,7 +417,7 @@ module rig_tb;
         if (!$value$plusargs("cs=%d", cs_low))
             cs_low = 150;
         if (stress != 0)
-            script = $test$plusargs("quiet") ? 2 : 1;
+            script = $test$plusargs("watch") ? 3 : 1;
         // The stream's part of the memory, never written by this Saturn
         for (i = 0; i < 65536; i = i + 1) begin
             sdram_1.Bank0[{13'h1f40, 9'h000} + i[14:0]] = 0;
