@@ -1,18 +1,24 @@
-# wasca
-wasca is a multipurpose Sega Saturn cartridge based on Lattice ECP5 FPGA with PicoRV32 RISC-V soft CPU core ([`picorv32`][2]). 
+# WascaHX
 
-wasca can operate in several modes:
+WascaHX is an experimental hard fork of [wasca][5], a multipurpose Sega Saturn cartridge. Both use a Lattice ECP5 FPGA with a PicoRV32 RISC-V soft CPU core ([`picorv32`][2]).
+
+**WascaHX does not run on actual hardware yet.** Its new gateware has run only in simulation. The board in `board/` does not have the USB chip that this gateware needs.
+
+The goal is a cartridge that lets a PC control a Saturn over USB, with nobody at the console. The finished cartridge will let the PC do these tasks:
+
+- Load a program into the Saturn, run it, and receive its output while it runs.
+- Read and write cartridge memory, even when a program hangs.
+- Monitor the memory of a RAM cartridge while a game uses it.
+- Restart the Saturn and load the next program.
+
+In simulation, the gateware already does all of these tasks except the restart. [Test rig](#test-rig) describes this gateware.
+
+The repository also has wasca's firmware, unchanged. The sections from [Quick Start](#quick-start) to [Troubleshooting](#troubleshooting) describe a wasca cartridge with that firmware. Such a cartridge can operate in these modes:
 
 - Backup memory cartridge
 - RAM expansion cartridge
 - ROM cartridge
-- Homebrew software compiled as a cartridge ROM 
-
-> Netlink support is planned via an ESP32-CAM module connected to the 6-pin expansion header.
-
-> Optical drive emulation (ODE) function is theoretically possible, but not planned currently.
-
-> Profiling can be supported using a special firmware version, but it requires support from SH-2 code.
+- Homebrew software compiled as a cartridge ROM
 
 ---
 
@@ -309,7 +315,7 @@ These arguments control the game and the PC:
 | Argument | Effect |
 |---|---|
 | `+stress=<n>` | Runs the game instead of the Saturn. The game makes `<n>` random accesses after it fills its words. |
-| `+watch` | The PC only starts the monitor and receives its data. Without this argument, the PC also reads and writes cartridge memory during the whole run. |
+| `+watch` | The PC starts the monitor, receives its data, and does nothing else. Without this argument, the PC also reads and writes cartridge memory during the whole run. |
 | `+cs=<ns>` | Sets how long chip select stays low in each access. The default is 150. |
 | `+lead=<ns>` | Sets how long before chip select the read strobe falls. The default is 35 and the maximum is 50. |
 | `+passes=<n>` | Sets how many times the game fills its words. The default is 1. |
@@ -327,3 +333,4 @@ The game tests have these limits:
 [2]: https://github.com/YosysHQ/picorv32
 [3]: https://github.com/LysergicWarp/beetle-saturn-libretro-cd-block-emulator/tree/host-cart
 [4]: https://github.com/LysergicWarp/Sega-Saturn-CDB-Emulator
+[5]: https://github.com/hitomi2500/wasca
