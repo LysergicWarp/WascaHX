@@ -387,6 +387,7 @@ class Pc
     std::deque<Packet> packets;
     std::deque<Record> records;
     int restarts = 0; // that the FPGA told of
+    bool silent = false; // the Saturn did not answer in time, and every later step would wait for it in vain
     uint8_t next_tag = 1;
     uint32_t random_state = 1;
     uint16_t commands = 0;
@@ -486,7 +487,10 @@ class Pc
     bool record(Record &out, double limit_us = 20000)
     {
         if (!wait_for([&] { return !records.empty(); }, limit_us))
+        {
+            silent = true;
             return false;
+        }
         out = records.front();
         records.pop_front();
         return true;
@@ -516,7 +520,11 @@ class Pc
         Record r;
         check(record(r) && r.kind == 0x10 && std::string(r.data.begin(), r.data.end()) == "hello from work RAM",
               "text from the program");
+        if (silent)
+            return;
         check(record(r) && r.kind == 0x10 && long_at(r.data, 0) == id, "the program sees the cartridge ID the PC set");
+        if (silent)
+            return;
 
         const Bytes pattern = random_bytes(1024);
         check(write(0x02200000, pattern), "memory for the reads meanwhile");
@@ -526,7 +534,7 @@ class Pc
         int blocks = 0, commands_run = 0, bad_commands = 0;
         double slowest = 0;
         bool good = true, stalled = false;
-        while (blocks < 8 && good)
+        while (blocks < 8 && good && !silent)
         {
             // A small command as the harness would send, timed
             const uint32_t at = (random() % 480) * 2;
@@ -552,7 +560,7 @@ class Pc
                 ++blocks;
                 last_block = now_us();
             }
-            good = good && now_us() - last_block < 20000; // the program may have stopped
+            silent = now_us() - last_block > 20000;
             if (with_stall && blocks == 3 && !stalled)
             {
                 stalled = true;
@@ -566,6 +574,8 @@ class Pc
                                               : "8 KB of work RAM streamed, whole and in order");
         check(bad_commands == 0, "commands meanwhile");
         say("     %d commands in %.0f us, the slowest answered after %.1f us", commands_run, now_us() - from, slowest);
+        if (silent)
+            return;
         check(record(r) && r.kind == 2 && long_at(r.data, 0) == x, "the program's result");
     }
 };
@@ -606,21 +616,26 @@ void Pc::functions()
     saturn_runs = true;
     check(record(r, saturn().start_us) && r.kind == 1 && long_at(r.data, 0) == 1 && long_at(r.data, 4) == 0,
           "the start-up program is alive");
-    if (!alive) // every step from here would wait for it in vain
-    {
-        done = true;
+    if (silent)
         return;
-    }
     check(record(r) && r.kind == 3, "a program with a wrong sum is refused");
+    if (silent)
+        return;
 
     give(program);
     follow_payload(0xff5c, false);
+    if (silent)
+        return;
     give(program);
     follow_payload(0xff5c, true);
+    if (silent)
+        return;
 
     say("PC: a program that hangs, then a wrecked cart and a restart");
     give(hanging);
     check(record(r) && r.kind == 0x10 && std::string(r.data.begin(), r.data.end()) == "stuck", "the program hangs");
+    if (silent)
+        return;
     write(0x02000000, Bytes(6000, 0xee));
     restarts = 0;
     alive = false;
@@ -631,17 +646,13 @@ void Pc::functions()
     saturn_runs = true;
     check(record(r, saturn().start_us) && r.kind == 1 && long_at(r.data, 4) == 3,
           "alive again, and says the last program never returned");
-    if (!alive)
-    {
-        done = true;
+    if (silent)
         return;
-    }
     end = now_us() + 300;
     wait_for([&] { return now_us() > end; }, 400);
     check(records.empty(), "the hung program is not started again");
     give(program);
     follow_payload(0xff5c, false);
-    done = true;
 }
 
 // Both directions as fast as they go: commands of 256 bytes, always eight on their way, and the ring's
@@ -778,7 +789,10 @@ PLI_INT32 host_tick(PLI_BYTE8 *)
         switch (get(args[0]))
         {
         case 0:
-            pc.thread.start([] { pc.functions(); });
+            pc.thread.start([] {
+                pc.functions();
+                pc.done = true;
+            });
             break;
         case 1:
             pc.thread.start([] { pc.flood(); });
