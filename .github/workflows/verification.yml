@@ -8,9 +8,10 @@
 #                      build-gateware passed.
 #   simulation         The checks with the stand-in for the Saturn, and the two game tests, a job each.
 #                      They start once the three builds passed. The exit code of vvp is a job's result.
+#   board              KiCad's checks of the schematic and the board. Waits for no other job.
 #
-# Except for placement, the commands are the README's for a run without a boot ROM dump, so Beetle
-# Saturn does not run.
+# Except for placement and board, the commands are the README's for a run without a boot ROM dump, so
+# Beetle Saturn does not run.
 
 name: verification
 
@@ -266,3 +267,47 @@ jobs:
 
       - name: Run
         run: docker run --rm -v "$PWD:/src" -w /src/rig/build --user "$(id -u):$(id -g)" dosei/rig-place vvp -n -M. -mworld ${{ matrix.run }}
+
+  board:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      KICAD: kicad/kicad:10.0.9@sha256:a76312572fee46b01e877c387935de542c5715d5c538ae7a6b3557663e92cc10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # KiCad has to run as the image's own user, or it misses its standard libraries. That user is not
+      # the runner's, so the folder for the reports is open to everyone.
+      - name: Image
+        run: |
+          docker pull --quiet "$KICAD"
+          mkdir -m 777 reports
+
+      # Warnings fail both checks. The findings accepted in wasca.kicad_pro do not count.
+      - name: Schematic
+        run: |
+          docker run --rm -v "$PWD/board:/board:ro" -v "$PWD/reports:/reports" "$KICAD" \
+              kicad-cli sch erc --severity-error --severity-warning --exit-code-violations \
+              -o /reports/schematic.rpt /board/wasca.kicad_sch || { cat reports/schematic.rpt; exit 1; }
+
+      # Compares the board with the schematic too. A part missing from the board, or a pad on the wrong
+      # net, is a warning.
+      - name: Board
+        if: ${{ !cancelled() }}
+        run: |
+          docker run --rm -v "$PWD/board:/board:ro" -v "$PWD/reports:/reports" "$KICAD" \
+              kicad-cli pcb drc --schematic-parity --severity-error --severity-warning --exit-code-violations \
+              -o /reports/board.rpt /board/wasca.kicad_pcb || { cat reports/board.rpt; exit 1; }
+
+      # Not named rig-*, which the simulation jobs download.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: board-reports
+          path: reports/*.rpt
+          retention-days: 7
