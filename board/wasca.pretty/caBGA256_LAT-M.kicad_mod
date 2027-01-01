@@ -1,6 +1,6 @@
 (footprint "caBGA256_LAT" (version 20211014) (generator pcbnew)
   (layer "F.Cu")
-  (tags "LFE5U-25F-6BG256I ")
+  (tags "LFE5U-25F-7BG256I ")
   (attr smd)
   (fp_text reference "REF**" (at 0 0 unlocked) (layer F.SilkS)
     (effects (font (size 1 1) (thickness 0.15)))

@@ -1,18 +1,18 @@
 (kicad_symbol_lib (version 20211014) (generator kicad_symbol_editor)
-  (symbol "LFE5U-25F-6BG256I" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
+  (symbol "LFE5U-25F-7BG256I" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 25.4 12.7 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "LFE5U-25F-6BG256I" (id 1) (at 25.4 10.16 0)
+    (property "Value" "LFE5U-25F-7BG256I" (id 1) (at 25.4 10.16 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Footprint" "caBGA256_LAT" (id 2) (at 0 0 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
-    (property "Datasheet" "LFE5U-25F-6BG256I" (id 3) (at 0 0 0)
+    (property "Datasheet" "LFE5U-25F-7BG256I" (id 3) (at 0 0 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
-    (property "ki_keywords" "LFE5U-25F-6BG256I" (id 4) (at 0 0 0)
+    (property "ki_keywords" "LFE5U-25F-7BG256I" (id 4) (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "ki_locked" "" (id 5) (at 0 0 0)
@@ -21,7 +21,7 @@
     (property "ki_fp_filters" "caBGA256_LAT caBGA256_LAT-M caBGA256_LAT-L" (id 6) (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (symbol "LFE5U-25F-6BG256I_1_1"
+    (symbol "LFE5U-25F-7BG256I_1_1"
       (polyline
         (pts
           (xy 7.62 7.62)
@@ -375,7 +375,7 @@
         (number "T11" (effects (font (size 1.27 1.27))))
       )
     )
-    (symbol "LFE5U-25F-6BG256I_2_1"
+    (symbol "LFE5U-25F-7BG256I_2_1"
       (polyline
         (pts
           (xy 7.62 5.08)
@@ -745,7 +745,7 @@
         (number "T15" (effects (font (size 1.27 1.27))))
       )
     )
-    (symbol "LFE5U-25F-6BG256I_3_1"
+    (symbol "LFE5U-25F-7BG256I_3_1"
       (polyline
         (pts
           (xy 7.62 5.08)
@@ -955,7 +955,7 @@
         (number "E13" (effects (font (size 1.27 1.27))))
       )
     )
-    (symbol "LFE5U-25F-6BG256I_4_1"
+    (symbol "LFE5U-25F-7BG256I_4_1"
       (polyline
         (pts
           (xy 7.62 7.62)

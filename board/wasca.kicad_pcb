@@ -555,7 +555,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN2-AA25-PadA31)")
 			(pinfunction "AA25_A31")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "7ad9c79c-1008-4da7-a578-09a5a01108ff")
 		)
 		(pad "A32" smd rect
@@ -726,7 +726,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN2-AFC0-PadA50)")
 			(pinfunction "AFC0_A50")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "263da814-1edc-41f2-848a-697d94a200a7")
 		)
 		(pad "A51" smd rect
@@ -735,7 +735,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN2-ATIM0-PadA51)")
 			(pinfunction "ATIM0_A51")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "4e4c1cbf-68ae-4591-80ba-e402f6b60f5e")
 		)
 		(pad "A52" smd rect
@@ -915,7 +915,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-DSD-PadB4)")
 			(pinfunction "DSD_B4")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "986f5bb1-ef70-4077-9bb8-fcaf08bada0f")
 		)
 		(pad "B5" smd rect
@@ -924,7 +924,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-DBCK-PadB5)")
 			(pinfunction "DBCK_B5")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "9189ffd3-8f8e-4023-bb41-14aa4fcf1388")
 		)
 		(pad "B6" smd rect
@@ -933,7 +933,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-DLRCLK-PadB6)")
 			(pinfunction "DLRCLK_B6")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "e6b4edf2-ef80-4616-824c-47f026681e4c")
 		)
 		(pad "B7" smd rect
@@ -1284,7 +1284,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-AA0-PadB45)")
 			(pinfunction "AA0_B45")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "bbbff0c5-fef9-4e40-a1bc-546c5d017a7a")
 		)
 		(pad "B46" smd rect
@@ -1329,7 +1329,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-AFC1-PadB50)")
 			(pinfunction "AFC1_B50")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "464bedf5-9bd6-45e3-a442-3dfd9f3a4fdf")
 		)
 		(pad "B51" smd rect
@@ -1347,7 +1347,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN2-AWAIT-PadB52)")
 			(pinfunction "AWAIT_B52")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "d0c98e4a-6a55-4055-afa4-869b1fd46915")
 		)
 		(pad "B53" smd rect
@@ -1850,7 +1850,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D0")
 			(pinfunction "1B0_2")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "df4f6f1e-b3af-44c5-814e-5de0ae7e72d3")
 		)
 		(pad "3" smd roundrect
@@ -1860,7 +1860,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D1")
 			(pinfunction "1B1_3")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "d8cd2001-316f-4ca8-858a-516c6e7e3726")
 		)
 		(pad "4" smd roundrect
@@ -1880,7 +1880,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D2")
 			(pinfunction "1B2_5")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "31f91088-f0de-437e-aaa1-7c2152defb43")
 		)
 		(pad "6" smd roundrect
@@ -1890,7 +1890,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D3")
 			(pinfunction "1B3_6")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "47a9727b-3b4b-4461-b05d-eea79dd21bed")
 		)
 		(pad "7" smd roundrect
@@ -1910,7 +1910,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D8")
 			(pinfunction "1B4_8")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "c685e0b1-20d3-49f2-9a25-579555aa6c26")
 		)
 		(pad "9" smd roundrect
@@ -1920,7 +1920,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D9")
 			(pinfunction "1B5_9")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "1f8b47d5-14b5-4eb5-928d-34c2221e42cc")
 		)
 		(pad "10" smd roundrect
@@ -1940,7 +1940,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D10")
 			(pinfunction "1B6_11")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "3b5c15ff-49f7-4a7f-9f73-1919a8dd5fb0")
 		)
 		(pad "12" smd roundrect
@@ -1950,7 +1950,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D11")
 			(pinfunction "1B7_12")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "aaf82fb4-146f-4bcc-8655-5bc9842b9b93")
 		)
 		(pad "13" smd roundrect
@@ -1960,7 +1960,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D7")
 			(pinfunction "2B0_13")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "8a8eb211-d89e-49e4-bc38-424e69c8bf0b")
 		)
 		(pad "14" smd roundrect
@@ -1970,7 +1970,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D6")
 			(pinfunction "2B1_14")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f4218950-15a4-45bd-8535-806f2cca6083")
 		)
 		(pad "15" smd roundrect
@@ -1990,7 +1990,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D5")
 			(pinfunction "2B2_16")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "eebe3738-6cb2-4a24-9848-bc1573faa3a6")
 		)
 		(pad "17" smd roundrect
@@ -2000,7 +2000,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D4")
 			(pinfunction "2B3_17")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "6707e9c4-80df-4887-aee1-b98982c61527")
 		)
 		(pad "18" smd roundrect
@@ -2020,7 +2020,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D15")
 			(pinfunction "2B4_19")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "62ea7bd9-d216-4664-a61b-46b99c7192ad")
 		)
 		(pad "20" smd roundrect
@@ -2030,7 +2030,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D14")
 			(pinfunction "2B5_20")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "bbc7d372-df27-40da-b236-c134e547055b")
 		)
 		(pad "21" smd roundrect
@@ -2050,7 +2050,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D13")
 			(pinfunction "2B6_22")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "ff47471c-ace3-46e8-8582-3e17c7f69678")
 		)
 		(pad "23" smd roundrect
@@ -2060,7 +2060,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_D12")
 			(pinfunction "2B7_23")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "80a54741-ad2d-49b8-aabc-821dcffc556c")
 		)
 		(pad "24" smd roundrect
@@ -2090,7 +2090,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D12")
 			(pinfunction "2A7_26")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "fa027716-a80c-4b34-aa2c-498f9bd1985f")
 		)
 		(pad "27" smd roundrect
@@ -2100,7 +2100,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D13")
 			(pinfunction "2A6_27")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "62aaab20-fd59-4dfe-92c3-2bb531c46181")
 		)
 		(pad "28" smd roundrect
@@ -2120,7 +2120,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D14")
 			(pinfunction "2A5_29")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "82b77827-cbd6-44b5-857c-3cb4da535a00")
 		)
 		(pad "30" smd roundrect
@@ -2130,7 +2130,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D15")
 			(pinfunction "2A4_30")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "c4b4e73d-def9-49d9-9b33-ec5c5a1f3486")
 		)
 		(pad "31" smd roundrect
@@ -2150,7 +2150,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D4")
 			(pinfunction "2A3_32")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "0be4b107-4ba6-4486-9ee4-c4a6bb90e727")
 		)
 		(pad "33" smd roundrect
@@ -2160,7 +2160,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D5")
 			(pinfunction "2A2_33")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "027c8f84-c8bf-435e-96db-643934b7b715")
 		)
 		(pad "34" smd roundrect
@@ -2180,7 +2180,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D6")
 			(pinfunction "2A1_35")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "3fe1d30b-6ebc-4bf0-8cf3-d998ee87ec7f")
 		)
 		(pad "36" smd roundrect
@@ -2190,7 +2190,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D7")
 			(pinfunction "2A0_36")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "e9525734-aa7f-478f-b5cd-196a5c9cfe6a")
 		)
 		(pad "37" smd roundrect
@@ -2200,7 +2200,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D11")
 			(pinfunction "1A7_37")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "7c672ce0-2dda-4870-b4ec-df0637f8a328")
 		)
 		(pad "38" smd roundrect
@@ -2210,7 +2210,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D10")
 			(pinfunction "1A6_38")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "df01abfe-96a7-4bdc-a328-601e5922b161")
 		)
 		(pad "39" smd roundrect
@@ -2230,7 +2230,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D9")
 			(pinfunction "1A5_40")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "0bf550f9-eb6e-448a-ad78-b0cbb48eee9c")
 		)
 		(pad "41" smd roundrect
@@ -2240,7 +2240,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D8")
 			(pinfunction "1A4_41")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "4b8ec0db-15cd-4e7b-a9d2-d9c07052303b")
 		)
 		(pad "42" smd roundrect
@@ -2260,7 +2260,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D3")
 			(pinfunction "1A3_43")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "1f7640bb-adcb-48aa-a819-cdadce0284fb")
 		)
 		(pad "44" smd roundrect
@@ -2270,7 +2270,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D2")
 			(pinfunction "1A2_44")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "8f5e6b1e-40d7-451a-9255-5c93b382560e")
 		)
 		(pad "45" smd roundrect
@@ -2290,7 +2290,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D1")
 			(pinfunction "1A1_46")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "13e17c06-4d97-4252-bc1e-903f6aec0ff0")
 		)
 		(pad "47" smd roundrect
@@ -2300,7 +2300,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_D0")
 			(pinfunction "1A0_47")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "5f668176-91e3-4da4-9739-65eb204f8bef")
 		)
 		(pad "48" smd roundrect
@@ -8193,7 +8193,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(CN5-IO2-Pad7)")
 			(pinfunction "IO2_7")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "505ffb81-d884-4327-9786-a1e8971bf966")
 		)
 		(pad "8" thru_hole circle
@@ -8204,7 +8204,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(CN5-IO4-Pad8)")
 			(pinfunction "IO4_8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "dcb149f4-a940-497c-9252-bd67705fe5e9")
 		)
 		(embedded_fonts no)
@@ -8793,7 +8793,7 @@
 			(roundrect_rratio 0.25)
 			(net "/SCSPCLK")
 			(pinfunction "1B0_2")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "9f8b915c-0bd3-4c7d-a3aa-58c3b31b7289")
 		)
 		(pad "3" smd roundrect
@@ -8803,7 +8803,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A24")
 			(pinfunction "1B1_3")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "090d1ce9-1a54-43a2-bbb4-34bd295e9a03")
 		)
 		(pad "4" smd roundrect
@@ -8823,7 +8823,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A22")
 			(pinfunction "1B2_5")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "5169c659-cc03-49c6-878f-d744703c11a9")
 		)
 		(pad "6" smd roundrect
@@ -8833,7 +8833,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A20")
 			(pinfunction "1B3_6")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "e37a152a-0bc4-45be-84d2-c88ecc12c8b9")
 		)
 		(pad "7" smd roundrect
@@ -8853,7 +8853,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A18")
 			(pinfunction "1B4_8")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "15231f29-e0e5-4c63-8efd-e8191d3cb941")
 		)
 		(pad "9" smd roundrect
@@ -8863,7 +8863,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A16")
 			(pinfunction "1B5_9")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f322c918-fa8e-4a7b-aa57-8b23cb83852d")
 		)
 		(pad "10" smd roundrect
@@ -8883,7 +8883,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A14")
 			(pinfunction "1B6_11")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "b1697166-a0d4-4681-96ff-bad017833b30")
 		)
 		(pad "12" smd roundrect
@@ -8893,7 +8893,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A7")
 			(pinfunction "1B7_12")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "1a8831e5-84b0-4b00-8482-47ee69118cda")
 		)
 		(pad "13" smd roundrect
@@ -8903,7 +8903,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A6")
 			(pinfunction "2B0_13")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "49283989-1d48-4f0c-aceb-83b1403a95b6")
 		)
 		(pad "14" smd roundrect
@@ -8913,7 +8913,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A5")
 			(pinfunction "2B1_14")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "6f6d8b31-d0c8-41bd-95f8-dfeb11f9eff2")
 		)
 		(pad "15" smd roundrect
@@ -8933,7 +8933,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A4")
 			(pinfunction "2B2_16")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "ebd9d642-1312-4a3d-bd30-da2d4f727d4e")
 		)
 		(pad "17" smd roundrect
@@ -8943,7 +8943,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A3")
 			(pinfunction "2B3_17")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "ea6fa6e0-c3f8-43e7-b5b3-663f3cae014e")
 		)
 		(pad "18" smd roundrect
@@ -8963,7 +8963,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A2")
 			(pinfunction "2B4_19")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "5fce3d5f-b7b0-4453-b8ff-836704a6d3ec")
 		)
 		(pad "20" smd roundrect
@@ -8973,7 +8973,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_RD")
 			(pinfunction "2B5_20")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "6fcb9a83-db09-4d34-8e09-be970a577ed4")
 		)
 		(pad "21" smd roundrect
@@ -8993,7 +8993,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_CS1")
 			(pinfunction "2B6_22")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "8f396f79-45ba-40fb-93a8-c7dfbe7f2781")
 		)
 		(pad "23" smd roundrect
@@ -9003,7 +9003,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_WR1")
 			(pinfunction "2B7_23")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "dbc8d2ea-e886-4d01-9a7f-478ae6391698")
 		)
 		(pad "24" smd roundrect
@@ -9033,7 +9033,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_WR1")
 			(pinfunction "2A7_26")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "bd48fc9a-73e2-4e21-abf4-6381a3dec027")
 		)
 		(pad "27" smd roundrect
@@ -9043,7 +9043,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_CS1")
 			(pinfunction "2A6_27")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "7c17961f-fb1e-4441-abd0-ad411f02e180")
 		)
 		(pad "28" smd roundrect
@@ -9063,7 +9063,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_RD")
 			(pinfunction "2A5_29")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "bd9e7571-f3d0-4fb6-b2ad-5b9e3eefebb1")
 		)
 		(pad "30" smd roundrect
@@ -9073,7 +9073,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A2")
 			(pinfunction "2A4_30")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "6706a1c5-eb56-4734-b495-719bea03a1cc")
 		)
 		(pad "31" smd roundrect
@@ -9093,7 +9093,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A3")
 			(pinfunction "2A3_32")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "cd7df3f0-855a-4833-9e17-8e96e3eabc20")
 		)
 		(pad "33" smd roundrect
@@ -9103,7 +9103,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A4")
 			(pinfunction "2A2_33")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "7635d92f-cbef-4cdb-b4d1-9cb8dad3d21b")
 		)
 		(pad "34" smd roundrect
@@ -9123,7 +9123,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A5")
 			(pinfunction "2A1_35")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "800dc27b-49cf-47cf-a950-1c05e8739440")
 		)
 		(pad "36" smd roundrect
@@ -9133,7 +9133,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A6")
 			(pinfunction "2A0_36")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f41dc9cf-4e92-422f-b427-d82b72200f2e")
 		)
 		(pad "37" smd roundrect
@@ -9143,7 +9143,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A7")
 			(pinfunction "1A7_37")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "a386bb39-3770-469a-9cb9-f764e131afc0")
 		)
 		(pad "38" smd roundrect
@@ -9153,7 +9153,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A14")
 			(pinfunction "1A6_38")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "240a70b3-3060-448d-8fd4-4769af31b7dd")
 		)
 		(pad "39" smd roundrect
@@ -9173,7 +9173,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A16")
 			(pinfunction "1A5_40")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "9a419517-18e1-4020-992a-d1cd2482c5b4")
 		)
 		(pad "41" smd roundrect
@@ -9183,7 +9183,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A18")
 			(pinfunction "1A4_41")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "11bc60c3-c7e9-4a46-8079-8f64099117e8")
 		)
 		(pad "42" smd roundrect
@@ -9203,7 +9203,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A20")
 			(pinfunction "1A3_43")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "9963a7c5-837c-4df2-afdf-8a7d9e22cb12")
 		)
 		(pad "44" smd roundrect
@@ -9213,7 +9213,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A22")
 			(pinfunction "1A2_44")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "666733c4-5309-4804-933a-6f33ab9d4265")
 		)
 		(pad "45" smd roundrect
@@ -9233,7 +9233,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A24")
 			(pinfunction "1A1_46")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "55d1ebc0-17cf-43b8-a533-f9fe8db51775")
 		)
 		(pad "47" smd roundrect
@@ -9243,7 +9243,7 @@
 			(roundrect_rratio 0.25)
 			(net "/SCSPCLK_3V")
 			(pinfunction "1A0_47")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "4085886a-9301-48cf-acf9-479ef6bc5d0f")
 		)
 		(pad "48" smd roundrect
@@ -10822,7 +10822,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "VSS1_3")
-			(pintype "bidirectional")
+			(pintype "power_in")
 			(uuid "358c4242-48ab-4848-8f06-d352a4ee7c73")
 		)
 		(pad "4" smd rect
@@ -10831,7 +10831,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/+3_3V")
 			(pinfunction "VDD_4")
-			(pintype "bidirectional")
+			(pintype "power_in")
 			(uuid "82b42714-6220-426a-b169-436696c11be2")
 		)
 		(pad "5" smd rect
@@ -10849,7 +10849,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "VSS2_6")
-			(pintype "bidirectional")
+			(pintype "power_in")
 			(uuid "59af7987-26ab-4109-9ed0-0257e6313199")
 		)
 		(pad "7" smd rect
@@ -10893,7 +10893,7 @@
 			(size 1.5 2.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(pintype "bidirectional")
+			(pintype "passive")
 			(uuid "97758f27-c17c-47b6-a418-d0905f644f6e")
 		)
 		(pad "S2" smd rect
@@ -10901,7 +10901,7 @@
 			(size 1.5 2.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(pintype "bidirectional")
+			(pintype "passive")
 			(uuid "79a073ee-31ce-4a8a-8cd7-73b19770e3bf")
 		)
 		(pad "S3" smd rect
@@ -10909,7 +10909,7 @@
 			(size 1.5 2.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(pintype "bidirectional")
+			(pintype "passive")
 			(uuid "94de3bc3-8f9d-462e-9e8b-4674bb058932")
 		)
 		(pad "S4" smd rect
@@ -10917,7 +10917,7 @@
 			(size 1.5 2.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(pintype "bidirectional")
+			(pintype "passive")
 			(uuid "f628beaa-9ae3-4b77-84a8-33d560828849")
 		)
 		(pad "WP" smd rect
@@ -10926,7 +10926,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN4-PadWP)")
 			(pinfunction "WP_WP")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "c6f3e8cf-5d0b-45fc-b863-e2daa44f9bb7")
 		)
 		(zone
@@ -12222,7 +12222,7 @@
 		(layer "F.Cu")
 		(uuid "2790e989-8611-4ec2-8742-a56fe7e1e4c1")
 		(at 80.9 114.6)
-		(tags "LFE5U-25F-6BG256I ")
+		(tags "LFE5U-25F-7BG256I ")
 		(property "Reference" "U16"
 			(at -0.09 -8.44 0)
 			(unlocked yes)
@@ -12235,7 +12235,7 @@
 				)
 			)
 		)
-		(property "Value" "LFE5U-25F-6BG256I"
+		(property "Value" "LFE5U-25F-7BG256I"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12247,7 +12247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "LFE5U-25F-6BG256I"
+		(property "Datasheet" "LFE5U-25F-7BG256I"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12295,7 +12295,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1521614"
+		(property "LCSC" "C1550762"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12791,7 +12791,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_A1")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "f45e6a69-8768-4214-8c1e-47d3f7afa3fe")
 		)
 		(pad "A2" smd circle
@@ -12926,7 +12926,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_A16")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "a249d752-e357-48ab-8508-217e98e0860f")
 		)
 		(pad "B1" smd circle
@@ -13142,7 +13142,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT35A-PadC8)")
 			(pinfunction "PT35A_C8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "cccebc77-8062-476e-ba11-b61337b2869b")
 		)
 		(pad "C9" smd circle
@@ -13160,7 +13160,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT44B-PadC10)")
 			(pinfunction "PT44B_C10")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "7d8724d0-57ea-4fd1-a4d8-8e2a58601b2e")
 		)
 		(pad "C11" smd circle
@@ -13232,7 +13232,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_D2")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "2288d468-7c0c-4275-aa94-c8f0efd333da")
 		)
 		(pad "D3" smd circle
@@ -13259,7 +13259,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PT13B-PadD5)")
 			(pinfunction "PT13B_D5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "4f9c6d48-8b7c-4867-a48d-7fdca5b7ce04")
 		)
 		(pad "D6" smd circle
@@ -13295,7 +13295,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT40A-PadD9)")
 			(pinfunction "PT40A_D9")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "5c159f25-c04a-4070-82d8-945dbf4c7df4")
 		)
 		(pad "D10" smd circle
@@ -13313,7 +13313,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT51A-PadD11)")
 			(pinfunction "PT51A_D11")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "022a6962-37c5-48a0-b88b-22ca3c3f5424")
 		)
 		(pad "D12" smd circle
@@ -13331,7 +13331,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT62A-PadD13)")
 			(pinfunction "PT62A_D13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "74ee7a7d-70a8-40d1-a413-35b880124f77")
 		)
 		(pad "D14" smd circle
@@ -13349,7 +13349,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_D15")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "b9f6c0c7-0a26-40ef-8f81-3fd0ff7a06ce")
 		)
 		(pad "D16" smd circle
@@ -13394,7 +13394,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PT9A-PadE4)")
 			(pinfunction "PT9A_E4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ab2cead9-02e1-463f-8208-7d234a92818b")
 		)
 		(pad "E5" smd circle
@@ -13403,7 +13403,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PT13A-PadE5)")
 			(pinfunction "PT13A_E5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ab9f1db0-20fb-47d6-8e92-a3e1cec4f299")
 		)
 		(pad "E6" smd circle
@@ -13412,7 +13412,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT20A-PadE6)")
 			(pinfunction "PT20A_E6")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "19ade9b2-2649-4874-8396-9dc86c199e99")
 		)
 		(pad "E7" smd circle
@@ -13466,7 +13466,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16C-PT58B-PadE12)")
 			(pinfunction "PT58B_E12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "5de88a85-7568-41fa-81f1-80de16860fe1")
 		)
 		(pad "E13" smd circle
@@ -13547,7 +13547,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL8D-PadF5)")
 			(pinfunction "PL8D_F5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "f729e219-b66d-4e17-8adf-f51312e5325e")
 		)
 		(pad "F6" smd circle
@@ -13574,7 +13574,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_F8")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "a8807542-8b2b-472f-8612-f8083c9a61cd")
 		)
 		(pad "F9" smd circle
@@ -13583,7 +13583,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_F9")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "f281da70-91c7-4d3b-a39d-5b6d1ef78351")
 		)
 		(pad "F10" smd circle
@@ -13610,7 +13610,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR8D-PadF12)")
 			(pinfunction "PR8D_F12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "afe2b68f-ae96-4bf5-9ccb-ee8cfc2278f5")
 		)
 		(pad "F13" smd circle
@@ -13619,7 +13619,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR8C-PadF13)")
 			(pinfunction "PR8C_F13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "a5d63eb2-b8b0-44cb-883a-ddc32841fcbb")
 		)
 		(pad "F14" smd circle
@@ -13682,7 +13682,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL11B-PadG4)")
 			(pinfunction "PL11B_G4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "299f64ec-d193-47d5-86dd-fa9384ed7be0")
 		)
 		(pad "G5" smd circle
@@ -13691,7 +13691,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL11A-PadG5)")
 			(pinfunction "PL11A_G5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "44ce26a1-3765-4a38-a061-3668b78fe2cb")
 		)
 		(pad "G6" smd circle
@@ -13718,7 +13718,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_G8")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "9fbcfe66-834c-45b4-b1c9-968e39783edb")
 		)
 		(pad "G9" smd circle
@@ -13736,7 +13736,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_G10")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "95b428c6-3e6f-4d10-ade8-92c1a18fc4ab")
 		)
 		(pad "G11" smd circle
@@ -13754,7 +13754,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR11A-PadG12)")
 			(pinfunction "PR11A_G12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "24df82aa-61dc-47e3-8091-3b1a473f032a")
 		)
 		(pad "G13" smd circle
@@ -13763,7 +13763,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR11B-PadG13)")
 			(pinfunction "PR11B_G13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "79fa075b-ad8a-433f-9aba-d10ea54bf7e2")
 		)
 		(pad "G14" smd circle
@@ -13799,7 +13799,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_H1")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "1ce79160-0179-4110-bbbf-0df6b5daddca")
 		)
 		(pad "H2" smd circle
@@ -13817,7 +13817,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL14D-PadH3)")
 			(pinfunction "PL14D_H3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "f4bd56d4-ffa9-4f11-a3fe-285e871b9be3")
 		)
 		(pad "H4" smd circle
@@ -13835,7 +13835,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL17A-PadH5)")
 			(pinfunction "PL17A_H5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "3ea0b815-10a3-4993-8701-9e795031bee9")
 		)
 		(pad "H6" smd circle
@@ -13862,7 +13862,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_H8")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "5231eec6-19c6-4044-a856-87d3d3d8137a")
 		)
 		(pad "H9" smd circle
@@ -13871,7 +13871,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_H9")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "77b1273e-3db9-4695-8918-549f7ae4224a")
 		)
 		(pad "H10" smd circle
@@ -13880,7 +13880,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_H10")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "68d9d921-0f2f-46ce-aa21-248e8f47fe9b")
 		)
 		(pad "H11" smd circle
@@ -13898,7 +13898,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR17A-PadH12)")
 			(pinfunction "PR17A_H12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "b9ecc858-4ff4-41bf-9f6b-ab30f4020518")
 		)
 		(pad "H13" smd circle
@@ -13907,7 +13907,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR17B-PadH13)")
 			(pinfunction "PR17B_H13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "8eb6cf61-f2d7-40b5-ba07-506432b7e658")
 		)
 		(pad "H14" smd circle
@@ -13934,7 +13934,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_H16")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "625715c7-59b8-455b-ba08-5a2695ec5bab")
 		)
 		(pad "J1" smd circle
@@ -13970,7 +13970,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL17C-PadJ4)")
 			(pinfunction "PL17C_J4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "80134bbc-4a45-42ca-ab49-2422212222c6")
 		)
 		(pad "J5" smd circle
@@ -13979,7 +13979,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL17D-PadJ5)")
 			(pinfunction "PL17D_J5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "03a2a7ee-a5f7-4f9a-bcd3-0c3177231a6c")
 		)
 		(pad "J6" smd circle
@@ -14006,7 +14006,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_J8")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "7b2eea8a-a807-472f-b9e3-98144f713faf")
 		)
 		(pad "J9" smd circle
@@ -14015,7 +14015,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_J9")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "f04a4e4c-ffa0-4d13-8078-3f790ffa6a46")
 		)
 		(pad "J10" smd circle
@@ -14024,7 +14024,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_J10")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "03fc49fb-3719-4564-aaf0-e611cdb79187")
 		)
 		(pad "J11" smd circle
@@ -14042,7 +14042,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR17D-PadJ12)")
 			(pinfunction "PR17D_J12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "389b9f5e-1e6f-458e-b2e4-a3c29453a2c9")
 		)
 		(pad "J13" smd circle
@@ -14105,7 +14105,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL20D-PadK3)")
 			(pinfunction "PL20D_K3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "0f98edda-7bee-4939-838e-0d211d57f1c7")
 		)
 		(pad "K4" smd circle
@@ -14123,7 +14123,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL29B-PadK5)")
 			(pinfunction "PL29B_K5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "121ed8f1-62ed-4938-a7be-19a81f0577f5")
 		)
 		(pad "K6" smd circle
@@ -14132,7 +14132,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_K6")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "b76851dd-a673-4e49-aaeb-b09d7f43ebb5")
 		)
 		(pad "K7" smd circle
@@ -14141,7 +14141,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_K7")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "ac478660-1bc8-4b46-8b1d-9f32b875516f")
 		)
 		(pad "K8" smd circle
@@ -14150,7 +14150,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_K8")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "47500a22-0a53-4720-8c93-880d088e8d24")
 		)
 		(pad "K9" smd circle
@@ -14159,7 +14159,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_K9")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "48a4613d-5a20-4220-aebf-241ad54b1418")
 		)
 		(pad "K10" smd circle
@@ -14168,7 +14168,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_K10")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "9288067c-c905-4225-9308-8fb0f787ded6")
 		)
 		(pad "K11" smd circle
@@ -14186,7 +14186,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR29B-PadK12)")
 			(pinfunction "PR29B_K12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "38cad791-5d5b-4996-9f72-6bcbabac300d")
 		)
 		(pad "K13" smd circle
@@ -14195,7 +14195,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR29A-PadK13)")
 			(pinfunction "PR29A_K13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "001e634f-29aa-49db-aec7-48e8e0d24215")
 		)
 		(pad "K14" smd circle
@@ -14258,7 +14258,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL29C-PadL4)")
 			(pinfunction "PL29C_L4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "8927833d-95ab-4590-ae53-5d49b00ced81")
 		)
 		(pad "L5" smd circle
@@ -14267,7 +14267,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL29D-PadL5)")
 			(pinfunction "PL29D_L5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "80095b2d-7c19-4c43-83a4-23ddd525ea25")
 		)
 		(pad "L6" smd circle
@@ -14330,7 +14330,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR29D-PadL12)")
 			(pinfunction "PR29D_L12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "0eed6979-4b14-419e-8ce0-636eb36328e8")
 		)
 		(pad "L13" smd circle
@@ -14393,7 +14393,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PL32D-PadM3)")
 			(pinfunction "PL32D_M3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "7493c053-aa25-413b-a096-477dcca5356c")
 		)
 		(pad "M4" smd circle
@@ -14411,7 +14411,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PL44C-PadM5)")
 			(pinfunction "PL44C_M5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "dc18d926-aa9c-4c2c-bfd6-ee9d57662257")
 		)
 		(pad "M6" smd circle
@@ -14420,7 +14420,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PL47A-PadM6)")
 			(pinfunction "PL47A_M6")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "492ec38a-d6c2-4cbd-97f2-602099f0abca")
 		)
 		(pad "M7" smd circle
@@ -14438,7 +14438,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PB15B-PadM8)")
 			(pinfunction "PB15B_M8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "358065a9-77be-4b0c-aed9-df1b9b1f9e3b")
 		)
 		(pad "M9" smd circle
@@ -14447,7 +14447,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PB18A-PadM9)")
 			(pinfunction "PB18A_M9")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "7eacc49c-193b-44c0-a966-2f70ab27b6b4")
 		)
 		(pad "M10" smd circle
@@ -14465,7 +14465,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR47A-PadM11)")
 			(pinfunction "PR47A_M11")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "be489366-2f1c-4a36-88d9-7229e2756938")
 		)
 		(pad "M12" smd circle
@@ -14474,7 +14474,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR44C-PadM12)")
 			(pinfunction "PR44C_M12")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "32a6ba03-dda3-495f-92da-3e865b561051")
 		)
 		(pad "M13" smd circle
@@ -14483,7 +14483,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR35C-PadM13)")
 			(pinfunction "PR35C_M13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "2eecbfdf-43bf-4257-9ef6-9801538729c5")
 		)
 		(pad "M14" smd circle
@@ -14528,7 +14528,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_N2")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "4ccab48c-a622-4b53-9fe7-83b96af083af")
 		)
 		(pad "N3" smd circle
@@ -14609,7 +14609,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16B-PR47B-PadN11)")
 			(pinfunction "PR47B_N11")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ceb12dbe-0d6a-4a35-a010-fc0d63a8f6ec")
 		)
 		(pad "N12" smd circle
@@ -14645,7 +14645,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_N15")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "3cdd21e7-2cef-4e2d-a00c-2cbe8adf78c8")
 		)
 		(pad "N16" smd circle
@@ -14717,7 +14717,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U16A-PB6B-PadP7)")
 			(pinfunction "PB6B_P7")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "6a3b6efe-ada6-414a-abb2-6273ac8a41e4")
 		)
 		(pad "P8" smd circle
@@ -14951,7 +14951,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_T1")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "607b6878-9cab-4dc6-8f81-d567bc801e78")
 		)
 		(pad "T2" smd circle
@@ -14987,7 +14987,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_T5")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "092a1da8-4c0d-4e62-abfd-2c4c3c5c4d74")
 		)
 		(pad "T6" smd circle
@@ -15050,7 +15050,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_T12")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "6c1a179a-8147-40b2-a5f6-78e46bf981f3")
 		)
 		(pad "T13" smd circle
@@ -15086,7 +15086,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_T16")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "1f51680a-6579-4189-a484-87587e107b07")
 		)
 		(embedded_fonts no)
@@ -16455,7 +16455,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-SBU1-PadA8)")
 			(pinfunction "SBU1_A8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "438a293d-e660-42ac-9839-db7c8086f241")
 		)
 		(pad "A9" smd rect
@@ -16527,7 +16527,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-SBU2-PadB8)")
 			(pinfunction "SBU2_B8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "1dddbb5a-fbee-4c8d-883e-68f8c9e10672")
 		)
 		(pad "B9" smd rect
@@ -18741,7 +18741,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/+5V_SYS")
 			(pinfunction "EN_1")
-			(pintype "unspecified")
+			(pintype "input")
 			(uuid "960d6f42-61af-4975-9765-ef8f264ac068")
 		)
 		(pad "2" smd rect
@@ -18750,7 +18750,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_2")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "22a030f0-3e0c-4345-a773-6c84d1b18c05")
 		)
 		(pad "3" smd rect
@@ -18759,7 +18759,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U14-LX)")
 			(pinfunction "LX_3")
-			(pintype "unspecified")
+			(pintype "power_out")
 			(uuid "576d02d7-05a4-445b-a76e-6cb34fe211ab")
 		)
 		(pad "4" smd rect
@@ -18768,7 +18768,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/+5V_SYS")
 			(pinfunction "IN_4")
-			(pintype "input")
+			(pintype "power_in")
 			(uuid "016879cd-ba75-4822-a960-1329b8eb8e2d")
 		)
 		(pad "5" smd rect
@@ -18777,7 +18777,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U14-FB)")
 			(pinfunction "FB_5")
-			(pintype "output")
+			(pintype "input")
 			(uuid "5444f8b9-6f46-4dc3-bdf2-b3e9377bb9bd")
 		)
 		(embedded_fonts no)
@@ -25041,7 +25041,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO0-Pad2)")
 			(pinfunction "GPIO0_2")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ba784e30-7051-4787-8fcf-bccfe51bf818")
 		)
 		(pad "3" smd roundrect
@@ -25061,7 +25061,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO2-Pad4)")
 			(pinfunction "GPIO2_4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "9d4cfa28-8385-448b-b96b-377d1bf5f424")
 		)
 		(pad "5" smd roundrect
@@ -25081,7 +25081,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO4-Pad6)")
 			(pinfunction "GPIO4_6")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "4d4c79f3-f1c9-4a5b-bf3a-ae662bb9b965")
 		)
 		(pad "7" smd roundrect
@@ -25101,7 +25101,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO6-Pad8)")
 			(pinfunction "GPIO6_8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "2ea49c23-9096-4541-8d2e-1e41c41c404e")
 		)
 		(pad "9" smd roundrect
@@ -25131,7 +25131,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO8-Pad11)")
 			(pinfunction "GPIO8_11")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d28dc719-2e10-4594-8d78-ad87d934272d")
 		)
 		(pad "12" smd roundrect
@@ -25151,7 +25151,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO10-Pad13)")
 			(pinfunction "GPIO10_13")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "0c10603b-3b39-4f57-9223-fdd5fd0a1e48")
 		)
 		(pad "14" smd roundrect
@@ -25171,7 +25171,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO12-Pad15)")
 			(pinfunction "GPIO12_15")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "c8e4f9f7-ba4f-460d-8dd4-3f81d7cc0f6e")
 		)
 		(pad "16" smd roundrect
@@ -25181,7 +25181,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO13-Pad16)")
 			(pinfunction "GPIO13_16")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "7a6cbd79-a6f1-4f9e-954c-520d74eeaca5")
 		)
 		(pad "17" smd roundrect
@@ -25191,7 +25191,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO14-Pad17)")
 			(pinfunction "GPIO14_17")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "0faff419-15b6-41dc-b84d-e0dd83d4c811")
 		)
 		(pad "18" smd roundrect
@@ -25201,7 +25201,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO15-Pad18)")
 			(pinfunction "GPIO15_18")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "99a65689-e804-4bc7-8b79-7406f38bce55")
 		)
 		(pad "19" smd roundrect
@@ -25261,7 +25261,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-SWCLK-Pad24)")
 			(pinfunction "SWCLK_24")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "60ba578b-6a8d-49bd-ab01-7650e95e176c")
 		)
 		(pad "25" smd roundrect
@@ -25271,7 +25271,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-SWDIO-Pad25)")
 			(pinfunction "SWDIO_25")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ca7e3db6-f879-4071-b4fc-1c1502a3eba6")
 		)
 		(pad "26" smd roundrect
@@ -25281,7 +25281,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-RUN-Pad26)")
 			(pinfunction "RUN_26")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "f461b452-273c-487e-9aa8-615b4ad07abc")
 		)
 		(pad "27" smd roundrect
@@ -25291,7 +25291,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO16-Pad27)")
 			(pinfunction "GPIO16_27")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "50ee57b6-bc4e-4ea0-b692-f7b0da508fd7")
 		)
 		(pad "28" smd roundrect
@@ -25301,7 +25301,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO17-Pad28)")
 			(pinfunction "GPIO17_28")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "b2bd6307-37dc-4b29-81ee-42d41a905d60")
 		)
 		(pad "29" smd roundrect
@@ -25321,7 +25321,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO19-Pad30)")
 			(pinfunction "GPIO19_30")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "22988a82-aaf5-4d3c-afd6-48bd6023f7dd")
 		)
 		(pad "31" smd roundrect
@@ -25331,7 +25331,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO20-Pad31)")
 			(pinfunction "GPIO20_31")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d72d105f-ad05-4b9e-9b38-64e8a8472c86")
 		)
 		(pad "32" smd roundrect
@@ -25341,7 +25341,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO21-Pad32)")
 			(pinfunction "GPIO21_32")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d2156b11-7898-4c0b-a8a9-0635112284f1")
 		)
 		(pad "33" smd roundrect
@@ -25371,7 +25371,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO23-Pad35)")
 			(pinfunction "GPIO23_35")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "273bb48d-223f-48da-87b1-87c2bb2678fc")
 		)
 		(pad "36" smd roundrect
@@ -25381,7 +25381,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO24-Pad36)")
 			(pinfunction "GPIO24_36")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "444b91c6-ee8c-4138-ab20-e240bf5fca86")
 		)
 		(pad "37" smd roundrect
@@ -25401,7 +25401,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO26{slash}ADC0-Pad38)")
 			(pinfunction "GPIO26/ADC0_38")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "87736e46-3227-470e-a3f0-77d36758e543")
 		)
 		(pad "39" smd roundrect
@@ -25411,7 +25411,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO27{slash}ADC1-Pad39)")
 			(pinfunction "GPIO27/ADC1_39")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "63c56ccb-c168-4bf3-b97d-e53757b29ac8")
 		)
 		(pad "40" smd roundrect
@@ -25421,7 +25421,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO28{slash}ADC2-Pad40)")
 			(pinfunction "GPIO28/ADC2_40")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "58eee27e-b922-4dbe-84c5-0f310b4281e6")
 		)
 		(pad "41" smd roundrect
@@ -25431,7 +25431,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-GPIO29{slash}ADC3-Pad41)")
 			(pinfunction "GPIO29/ADC3_41")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "8e034219-507b-4ab0-8304-dcd7331df24e")
 		)
 		(pad "42" smd roundrect
@@ -32703,7 +32703,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_WR0")
 			(pinfunction "1B0_2")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "4bdaa50d-0d29-4174-9324-2ce6c7295a9c")
 		)
 		(pad "3" smd roundrect
@@ -32713,7 +32713,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_CS2")
 			(pinfunction "1B1_3")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "4e35e84f-4259-40eb-9352-87d12e29f08a")
 		)
 		(pad "4" smd roundrect
@@ -32733,7 +32733,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_CS0")
 			(pinfunction "1B2_5")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f0707283-f9cb-460d-9866-f5fed2d2d8e1")
 		)
 		(pad "6" smd roundrect
@@ -32743,7 +32743,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A1")
 			(pinfunction "1B3_6")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "56978a47-28f3-4eb4-9e1f-8fe4af4ede51")
 		)
 		(pad "7" smd roundrect
@@ -32763,7 +32763,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A10")
 			(pinfunction "1B4_8")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "75e119fc-8e7a-49d7-bb0d-0b713dfc6fe4")
 		)
 		(pad "9" smd roundrect
@@ -32773,7 +32773,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A11")
 			(pinfunction "1B5_9")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "54f2c0d7-de12-4d77-80de-f7e9028f3e82")
 		)
 		(pad "10" smd roundrect
@@ -32793,7 +32793,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A9")
 			(pinfunction "1B6_11")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "5477fb09-0feb-4311-ae0d-23c62b997d3a")
 		)
 		(pad "12" smd roundrect
@@ -32803,7 +32803,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A8")
 			(pinfunction "1B7_12")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "cb7977fe-c383-416d-8cc7-440405c6da2c")
 		)
 		(pad "13" smd roundrect
@@ -32813,7 +32813,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A13")
 			(pinfunction "2B0_13")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "b7155454-c33c-4b1b-b328-5bb3316c52b6")
 		)
 		(pad "14" smd roundrect
@@ -32823,7 +32823,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A12")
 			(pinfunction "2B1_14")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "3db31757-a615-452b-a4d5-c48cb091f425")
 		)
 		(pad "15" smd roundrect
@@ -32843,7 +32843,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A15")
 			(pinfunction "2B2_16")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "2b4f26fa-b3cd-4087-b24f-a277e2f07ad0")
 		)
 		(pad "17" smd roundrect
@@ -32853,7 +32853,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A17")
 			(pinfunction "2B3_17")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "ba02123a-4aee-4ebd-9d8c-175bf2f81ae0")
 		)
 		(pad "18" smd roundrect
@@ -32873,7 +32873,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A19")
 			(pinfunction "2B4_19")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "65a6abfa-705a-4590-b594-733c6cd8cacf")
 		)
 		(pad "20" smd roundrect
@@ -32883,7 +32883,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A21")
 			(pinfunction "2B5_20")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f4d86f97-8313-4923-933f-d658d6a8a51a")
 		)
 		(pad "21" smd roundrect
@@ -32903,7 +32903,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_A23")
 			(pinfunction "2B6_22")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "29c493cd-4664-4d40-b3b2-50749b4676a4")
 		)
 		(pad "23" smd roundrect
@@ -32913,7 +32913,7 @@
 			(roundrect_rratio 0.25)
 			(net "/RESET")
 			(pinfunction "2B7_23")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "06a8c777-feff-45e0-adb0-3aa219ccfd92")
 		)
 		(pad "24" smd roundrect
@@ -32943,7 +32943,7 @@
 			(roundrect_rratio 0.25)
 			(net "/RESET_3V")
 			(pinfunction "2A7_26")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "09b47549-b3a2-43a1-9395-b059d4c783ab")
 		)
 		(pad "27" smd roundrect
@@ -32953,7 +32953,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A23")
 			(pinfunction "2A6_27")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "480f2133-072b-4475-bf75-7698dbfbfb84")
 		)
 		(pad "28" smd roundrect
@@ -32973,7 +32973,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A21")
 			(pinfunction "2A5_29")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "834af1c3-292f-484a-a96d-413c8796f396")
 		)
 		(pad "30" smd roundrect
@@ -32983,7 +32983,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A19")
 			(pinfunction "2A4_30")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f48146e2-8a2a-4892-8c0f-c3a3418c4942")
 		)
 		(pad "31" smd roundrect
@@ -33003,7 +33003,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A17")
 			(pinfunction "2A3_32")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "baa2ede0-4853-4784-a05c-02ebc2b9f64b")
 		)
 		(pad "33" smd roundrect
@@ -33013,7 +33013,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A15")
 			(pinfunction "2A2_33")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "d555b497-5af4-4a07-bb67-6ac16b0991c3")
 		)
 		(pad "34" smd roundrect
@@ -33033,7 +33033,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A12")
 			(pinfunction "2A1_35")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "964a059e-8e44-436d-a03f-fac4605bf439")
 		)
 		(pad "36" smd roundrect
@@ -33043,7 +33043,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A13")
 			(pinfunction "2A0_36")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "d9abfc6f-da4e-4972-a146-a97d51b28088")
 		)
 		(pad "37" smd roundrect
@@ -33053,7 +33053,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A8")
 			(pinfunction "1A7_37")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "57051aaa-28c0-47f0-b5ea-a616cdb377cb")
 		)
 		(pad "38" smd roundrect
@@ -33063,7 +33063,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A9")
 			(pinfunction "1A6_38")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "f256a658-0561-4c7f-beed-8b000a646d18")
 		)
 		(pad "39" smd roundrect
@@ -33083,7 +33083,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A11")
 			(pinfunction "1A5_40")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "b0a052a0-7d9f-4bcb-a083-7b98a3dba9e1")
 		)
 		(pad "41" smd roundrect
@@ -33093,7 +33093,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A10")
 			(pinfunction "1A4_41")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "8be0d236-9c72-4174-88eb-b9d4ff09a1cf")
 		)
 		(pad "42" smd roundrect
@@ -33113,7 +33113,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_A1")
 			(pinfunction "1A3_43")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "2cf505cd-d0a0-4729-bd21-afb12614af44")
 		)
 		(pad "44" smd roundrect
@@ -33123,7 +33123,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_CS0")
 			(pinfunction "1A2_44")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "b4d8983f-3da6-40a8-85f0-3b87d8706a03")
 		)
 		(pad "45" smd roundrect
@@ -33143,7 +33143,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_CS2")
 			(pinfunction "1A1_46")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "93594045-c776-43a1-8a7b-df62e9c30aac")
 		)
 		(pad "47" smd roundrect
@@ -33153,7 +33153,7 @@
 			(roundrect_rratio 0.25)
 			(net "/ABUS_3V_WR0")
 			(pinfunction "1A0_47")
-			(pintype "tri_state")
+			(pintype "bidirectional")
 			(uuid "1acfe603-5995-412e-b618-1169f01708b0")
 		)
 		(pad "48" smd roundrect
@@ -40382,7 +40382,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/+5V_SYS")
 			(pinfunction "EN_1")
-			(pintype "unspecified")
+			(pintype "input")
 			(uuid "e543b328-eeac-41c6-894e-168c3a995250")
 		)
 		(pad "2" smd rect
@@ -40391,7 +40391,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
 			(pinfunction "GND_2")
-			(pintype "power_out")
+			(pintype "power_in")
 			(uuid "a01ab007-6848-4d5e-86f7-88c1927c5b38")
 		)
 		(pad "3" smd rect
@@ -40400,7 +40400,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U13-LX)")
 			(pinfunction "LX_3")
-			(pintype "unspecified")
+			(pintype "power_out")
 			(uuid "2922def5-ff3e-4e11-aa87-a75b4c31b7d3")
 		)
 		(pad "4" smd rect
@@ -40409,7 +40409,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/+5V_SYS")
 			(pinfunction "IN_4")
-			(pintype "input")
+			(pintype "power_in")
 			(uuid "d04e567a-9b62-45a8-a4db-d08af6f9648f")
 		)
 		(pad "5" smd rect
@@ -40418,7 +40418,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U13-FB)")
 			(pinfunction "FB_5")
-			(pintype "output")
+			(pintype "input")
 			(uuid "36eb6b19-65ce-4f05-a26d-bf8eb7a1a6b4")
 		)
 		(embedded_fonts no)
