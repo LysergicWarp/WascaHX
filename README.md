@@ -244,7 +244,6 @@ The simulation connects the rig's Verilog to a scripted PC and to Beetle Saturn,
 You need:
 
 - Docker.
-- GCC 13 for SH. The `Makefile` looks for `sh-elf-gcc` in `/opt/sh1/bin/`. For another location, pass the path and prefix, such as `SH=/usr/local/bin/sh-elf-`.
 - A dump of the US boot ROM, at a path without spaces.
 - A clone of the [CD block emulator][4]. The simulation uses its SH-1 core.
 
@@ -256,9 +255,10 @@ Run steps 1 to 3 in the root of the repository:
    git -c core.autocrlf=false submodule update --init rig/beetle-saturn
    ```
 
-2. Build the two images:
+2. Build the three images. The first is the toolchain image of [LibHX][6], which has GCC for the SH-1. Its build compiles GCC from source.
 
    ```sh
+   docker build -t hx/toolchain:gcc-16.2.0-binutils-2.47 "https://github.com/LysergicWarp/LibHX.git#02226d5e831970dfa147d60c320d8fffa8c9b97a:tools/image"
    docker build --target synth -t dosei/rig-synth rig/image
    docker build --target place -t dosei/rig-place rig/image
    ```
@@ -269,11 +269,13 @@ Run steps 1 to 3 in the root of the repository:
 
    | Command | Builds | Runs in |
    |---|---|---|
-   | `make saturn BIOS=<dump>` | The programs for the Saturn | An environment with GCC for SH |
+   | `make saturn BIOS=<dump>` | The programs for the Saturn | `hx/toolchain:gcc-16.2.0-binutils-2.47` |
    | `make netlist` | The FPGA CPU's program and the synthesized gateware | `dosei/rig-synth` |
    | `make beetle` | The Beetle Saturn library | Debian 13 with `build-essential`, because `dosei/rig-place` is Debian 13 too |
    | `make system BIOS=<dump>` | A copy of the boot ROM for Beetle Saturn | Any of these |
    | `make sim EMULATOR=<clone>` | The simulation | `dosei/rig-place` |
+
+   `make saturn` runs `sh1eb-elf-gcc`. To use another GCC for the SH-1, version 13 or later, pass its prefix, such as `SH=/usr/local/bin/sh-elf-`.
 
 5. In `rig/build/`, start the simulation in `dosei/rig-place`:
 
@@ -334,3 +336,4 @@ The game tests have these limits:
 [3]: https://github.com/LysergicWarp/beetle-saturn-libretro-cd-block-emulator/tree/host-cart
 [4]: https://github.com/LysergicWarp/Sega-Saturn-CDB-Emulator
 [5]: https://github.com/hitomi2500/wasca
+[6]: https://github.com/LysergicWarp/LibHX

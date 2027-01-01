@@ -1,5 +1,5 @@
 # The rig's gateware and its simulation. Each part runs in the image that has its tools:
-#   make saturn    the start-up program and the simulation's test programs (dosei/sh1-gcc:13.2.0-1)
+#   make saturn    the start-up program and the simulation's test programs (hx/toolchain, LibHX's image)
 #   make netlist   the FPGA CPU's program and the synthesised design (dosei/rig-synth)
 #   make beetle    Beetle Saturn, which the simulation can run as its Saturn (dosei/beetle-build:trixie-1)
 #   make system    puts a US BIOS where Beetle looks for it
@@ -17,7 +17,7 @@ BEETLE ?= beetle-saturn
 WASCA := ../fpga_firmware_lattice/hdl
 SEED ?= 0
 
-SH := /opt/sh1/bin/sh-elf-
+SH := sh1eb-elf-
 # Built for the SH-1, whose instructions the SH-2 has too: the simulation's core is one
 SH_FLAGS := -m1 -mb -std=c2x -Os -ffreestanding -fomit-frame-pointer -Wall -Wextra -Werror \
 	-Wl,--no-warn-rwx-segments
