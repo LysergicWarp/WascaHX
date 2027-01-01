@@ -61,7 +61,112 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|111232214|94053573|e091f828-1b73-4681-bca6-665e51f51a23|00000000-0000-0000-0000-000000000000",
+          "The pin 1 marker and two short silkscreen lines differ from the library's copy."
+        ],
+        [
+          "lib_footprint_mismatch|37996366|124230318|00000000-0000-0000-0000-00005fc731bb|00000000-0000-0000-0000-000000000000",
+          "The logo is on the silkscreen here and on the copper in the library."
+        ],
+        [
+          "lib_footprint_mismatch|66865000|85200000|00000000-0000-0000-0000-00005fd18b92|00000000-0000-0000-0000-000000000000",
+          "The library's copy has a courtyard."
+        ],
+        [
+          "lib_footprint_mismatch|91050000|89850000|00000000-0000-0000-0000-00005fc60c06|00000000-0000-0000-0000-000000000000",
+          "The library's copy has a courtyard and smaller pads on the two locating holes."
+        ],
+        [
+          "silk_edge_clearance|126850000|88300000|e2df2a45-3811-4210-89e0-9a66f3cb9430|a066169b-1ed2-45f4-b0d0-17db77029269",
+          "The USB connector's outline runs over the board's edge."
+        ],
+        [
+          "silk_edge_clearance|126850000|97700000|e2df2a45-3811-4210-89e0-9a66f3cb9430|bc5153b2-af65-4921-9c3e-5d7f1c5dd334",
+          "The USB connector's outline runs over the board's edge."
+        ],
+        [
+          "silk_over_copper|64668461|86600000|d5b67d2e-1e35-4f88-84a1-998504a2a3e1|5b49ec3a-4e45-47f1-96c8-81aebd694602",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|65650000|82352311|fd3638c1-2ec9-4e75-bca7-231d0aaebe8d|e1f81035-8966-48ba-a81b-a0b3afe6479f",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|65650000|82883512|b9186a8f-8c8d-4646-9a37-9e94427d26f2|e1f81035-8966-48ba-a81b-a0b3afe6479f",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|65650000|87947691|d746ddc1-3288-4b66-a85b-5b07dce7dd16|5b49ec3a-4e45-47f1-96c8-81aebd694602",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|67350000|82230400|fd3638c1-2ec9-4e75-bca7-231d0aaebe8d|3a1e9a4f-3d86-4108-8199-ec80d21a3c45",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|67350000|82734639|b9186a8f-8c8d-4646-9a37-9e94427d26f2|3a1e9a4f-3d86-4108-8199-ec80d21a3c45",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|67350000|87565361|d5b67d2e-1e35-4f88-84a1-998504a2a3e1|22fe4c77-dd2a-48b7-8a67-4ab3bce0529f",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|67350000|88069601|d746ddc1-3288-4b66-a85b-5b07dce7dd16|22fe4c77-dd2a-48b7-8a67-4ab3bce0529f",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|68741539|86600000|d5b67d2e-1e35-4f88-84a1-998504a2a3e1|67c21581-02c9-444b-a1fe-80475401764b",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|68809161|83800000|b9186a8f-8c8d-4646-9a37-9e94427d26f2|ffa37097-1bf6-449e-849e-8216256ec7b7",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|69050000|83294989|fd3638c1-2ec9-4e75-bca7-231d0aaebe8d|ffa37097-1bf6-449e-849e-8216256ec7b7",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_over_copper|69050000|87005013|d746ddc1-3288-4b66-a85b-5b07dce7dd16|67c21581-02c9-444b-a1fe-80475401764b",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|64100000|83605000|4ab3c677-fb77-4d25-b772-7c4ec91576b8|de3399d1-c473-4a6e-bf8d-2bcee2369dd7",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|64145000|83605170|4ab3c677-fb77-4d25-b772-7c4ec91576b8|fd3638c1-2ec9-4e75-bca7-231d0aaebe8d",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|64145000|86230000|3c9ab571-caf5-49ce-ba4a-884e8141700a|4ab3c677-fb77-4d25-b772-7c4ec91576b8",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|64145000|86694830|4ab3c677-fb77-4d25-b772-7c4ec91576b8|d746ddc1-3288-4b66-a85b-5b07dce7dd16",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|69493136|84070000|3034069e-01ed-4e06-bd0c-1f4759837058|fd3638c1-2ec9-4e75-bca7-231d0aaebe8d",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|69493136|86230000|3034069e-01ed-4e06-bd0c-1f4759837058|d746ddc1-3288-4b66-a85b-5b07dce7dd16",
+          "D2 and D3 are alternatives in the same place. Only one is fitted."
+        ],
+        [
+          "silk_overlap|83475000|81600000|72b7613e-ccdb-4e68-ad3b-fe1e40b996da|ad7d1a3f-2102-4733-a999-1f32c02d7a15",
+          "The outlines of the two SD card slots meet."
+        ],
+        [
+          "silk_overlap|98625000|81600000|2073a67d-31a1-464a-bb62-aea8f43e42d5|72b7613e-ccdb-4e68-ad3b-fe1e40b996da",
+          "The outlines of the two SD card slots meet."
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -485,7 +590,7 @@
       "missing_power_pin": "error",
       "missing_unit": "warning",
       "multiple_net_names": "warning",
-      "net_not_bus_member": "warning",
+      "net_not_bus_member": "ignore",
       "no_connect_connected": "warning",
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",

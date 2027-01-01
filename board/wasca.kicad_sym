@@ -272,7 +272,7 @@
 			)
 		)
 		(symbol "74ALVC164245_1_1"
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 2.54 180)
 				(length 7.62)
 				(name "1B0"
@@ -290,7 +290,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 0 180)
 				(length 7.62)
 				(name "1B1"
@@ -326,7 +326,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -2.54 180)
 				(length 7.62)
 				(name "1B2"
@@ -344,7 +344,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -5.08 180)
 				(length 7.62)
 				(name "1B3"
@@ -362,7 +362,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -7.62 180)
 				(length 7.62)
 				(name "1B4"
@@ -380,7 +380,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -10.16 180)
 				(length 7.62)
 				(name "1B5"
@@ -416,7 +416,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -12.7 180)
 				(length 7.62)
 				(name "1B6"
@@ -434,7 +434,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -15.24 180)
 				(length 7.62)
 				(name "1B7"
@@ -452,7 +452,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -25.4 180)
 				(length 7.62)
 				(name "2B0"
@@ -470,7 +470,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -27.94 180)
 				(length 7.62)
 				(name "2B1"
@@ -506,7 +506,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -30.48 180)
 				(length 7.62)
 				(name "2B2"
@@ -524,7 +524,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -33.02 180)
 				(length 7.62)
 				(name "2B3"
@@ -542,7 +542,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -35.56 180)
 				(length 7.62)
 				(name "2B4"
@@ -560,7 +560,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -38.1 180)
 				(length 7.62)
 				(name "2B5"
@@ -596,7 +596,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -40.64 180)
 				(length 7.62)
 				(name "2B6"
@@ -614,7 +614,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at 20.32 -43.18 180)
 				(length 7.62)
 				(name "2B7"
@@ -632,7 +632,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -43.18 0)
 				(length 7.62)
 				(name "2A7"
@@ -650,7 +650,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -40.64 0)
 				(length 7.62)
 				(name "2A6"
@@ -686,7 +686,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -38.1 0)
 				(length 7.62)
 				(name "2A5"
@@ -704,7 +704,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -35.56 0)
 				(length 7.62)
 				(name "2A4"
@@ -722,7 +722,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -33.02 0)
 				(length 7.62)
 				(name "2A3"
@@ -740,7 +740,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -30.48 0)
 				(length 7.62)
 				(name "2A2"
@@ -776,7 +776,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -27.94 0)
 				(length 7.62)
 				(name "2A1"
@@ -794,7 +794,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -25.4 0)
 				(length 7.62)
 				(name "2A0"
@@ -812,7 +812,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -15.24 0)
 				(length 7.62)
 				(name "1A7"
@@ -830,7 +830,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -12.7 0)
 				(length 7.62)
 				(name "1A6"
@@ -866,7 +866,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -10.16 0)
 				(length 7.62)
 				(name "1A5"
@@ -884,7 +884,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -7.62 0)
 				(length 7.62)
 				(name "1A4"
@@ -902,7 +902,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -5.08 0)
 				(length 7.62)
 				(name "1A3"
@@ -920,7 +920,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 -2.54 0)
 				(length 7.62)
 				(name "1A2"
@@ -956,7 +956,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 0 0)
 				(length 7.62)
 				(name "1A1"
@@ -974,7 +974,7 @@
 					)
 				)
 			)
-			(pin tri_state line
+			(pin bidirectional line
 				(at -17.78 2.54 0)
 				(length 7.62)
 				(name "1A0"
