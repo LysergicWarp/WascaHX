@@ -4,10 +4,13 @@
 #   build-gateware     The FPGA CPU's program, which has one of the Saturn's programs in it, and the
 #                      synthesized gateware. Starts once build-saturn passed.
 #   build-simulation   The simulation.
+#   placement          The gateware placed with 12 seeds, of which one has to reach the clock. Starts once
+#                      build-gateware passed.
 #   simulation         The checks with the stand-in for the Saturn, and the two game tests, a job each.
 #                      They start once the three builds passed. The exit code of vvp is a job's result.
 #
-# The commands are the README's for a run without a boot ROM dump, so Beetle Saturn does not run.
+# Except for placement, the commands are the README's for a run without a boot ROM dump, so Beetle
+# Saturn does not run.
 
 name: verification
 
@@ -107,7 +110,9 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rig-gateware
-          path: rig/build/rig_cpu.hex
+          path: |
+            rig/build/rig_cpu.hex
+            rig/build/rig.json
           if-no-files-found: error
           retention-days: 7
 
@@ -155,6 +160,66 @@ jobs:
             rig/build/small_queue.vvp
             rig/build/world.vpi
           if-no-files-found: error
+          retention-days: 7
+
+  placement:
+    needs: build-gateware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # The layers build-simulation saves. On a changed Dockerfile both jobs build them.
+      - name: Image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: rig/image
+          target: place
+          load: true
+          tags: dosei/rig-place
+          cache-from: type=gha,scope=place
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rig-gateware
+          path: rig/build
+
+      # make fails for a seed that misses the clock and leaves no .config of it, so this step passes
+      # either way. rig.json comes without what it was built from, as boot.bin does in build-gateware.
+      - name: Placement
+        run: docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-place sh -c 'seq 12 | xargs -P "$(nproc)" -I{} make -o build/rig.json place SEED={}' || true
+
+      # The table is on the run's page too. A seed's result changes only with the gateware or the tools.
+      - name: Result
+        run: |
+          cd rig/build
+          {
+            echo '| Seed | Clock in MHz | Reaches 145 MHz |'
+            echo '| ---: | ---: | --- |'
+            for seed in $(seq 12); do
+              clock=$(sed -nE "s/.*clk_133': +([0-9.]+) MHz.*/\1/p" "seed_$seed.log" | tail -n 1) || true
+              if [ -e "seed_$seed.config" ]; then reaches=yes; else reaches=no; fi
+              echo "| $seed | ${clock:-none} | $reaches |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          shopt -s nullglob
+          configs=(seed_*.config)
+          printf '\n%s of 12 seeds reach the clock.\n' "${#configs[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${#configs[@]}" -gt 0
+
+      # Not named rig-*, which the simulation jobs download.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: placement-logs
+          path: rig/build/seed_*.log
           retention-days: 7
 
   simulation:
