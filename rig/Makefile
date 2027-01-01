@@ -1,5 +1,7 @@
 # The rig's gateware and its simulation. Each part runs in the image that has its tools:
 #   make saturn    the start-up program and the simulation's test programs (hx/toolchain, LibHX's image)
+#   make blank     zeros for the parts of the BIOS, before a make saturn without BIOS. The boot ROM does
+#                  not start the result, the simulation's stand-in does (any of these)
 #   make netlist   the FPGA CPU's program and the synthesised design (dosei/rig-synth)
 #   make beetle    Beetle Saturn, which the simulation can run as its Saturn (dosei/beetle-build:trixie-1)
 #   make system    puts a US BIOS where Beetle looks for it
@@ -33,7 +35,7 @@ BEETLE_SOURCE := sim/beetle.cpp
 BEETLE_FLAGS := -DBEETLE -I$(BEETLE)/libretro-common/include -I$(BEETLE)/mednafen/ss/cart
 endif
 
-.PHONY: saturn netlist beetle sim system place bitstream
+.PHONY: saturn blank netlist beetle sim system place bitstream
 .DELETE_ON_ERROR:
 
 saturn: $(OUT)/boot.bin $(OUT)/payload.bin $(OUT)/hang.bin
@@ -48,6 +50,14 @@ $(OUT)/security.bin $(OUT)/areas.bin &: $(BIOS)
 	    96b8ea48819cfa589f24c40aa149c224c420dccf38b730f00156efe25c9bbc8f $(OUT)/security.bin \
 	    e1a1993ad0c16a87653c5f48bc9426170a8da530943b66257e8ab85ec255f487 $(OUT)/areas.bin \
 	    | sha256sum --check --status
+
+# Dated 1970, so a make saturn with BIOS cuts the real parts again. The program goes, since it may
+# hold those.
+blank:
+	rm -f $(OUT)/boot.elf $(OUT)/boot.bin
+	head -c 3328 /dev/zero > $(OUT)/security.bin
+	head -c 256 /dev/zero > $(OUT)/areas.bin
+	touch -d @0 $(OUT)/security.bin $(OUT)/areas.bin
 
 $(OUT)/boot.elf: saturn/start.sx saturn/boot.c saturn/ring.c saturn/rig.h saturn/boot.ld $(OUT)/security.bin
 	$(SH)gcc $(SH_FLAGS) -nostdlib -Wa,-I$(OUT) -T saturn/boot.ld -Wl,-Map,$(OUT)/boot.map \
