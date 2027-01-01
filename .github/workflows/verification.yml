@@ -1,9 +1,11 @@
 # Verifies each pull request and each push to master in two stages:
 #
-#   build        The programs for the Saturn, the FPGA CPU's program, the synthesized gateware and the
-#                simulation.
-#   simulation   The checks with the stand-in for the Saturn, and the two game tests, a job each. The
-#                exit code of vvp is a job's result.
+#   build-saturn       The programs for the Saturn.
+#   build-gateware     The FPGA CPU's program, which has one of the Saturn's programs in it, and the
+#                      synthesized gateware. Starts once build-saturn passed.
+#   build-simulation   The simulation.
+#   simulation         The checks with the stand-in for the Saturn, and the two game tests, a job each.
+#                      They start once the three builds passed. The exit code of vvp is a job's result.
 #
 # The commands are the README's for a run without a boot ROM dump, so Beetle Saturn does not run.
 
@@ -26,9 +28,92 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  build-saturn:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # The layers of each image are kept in the Actions cache. This image compiles GCC, which happens
+      # again when the commit changes or the cache has gone a week unused. A cache that fails to save
+      # makes the next run slower, not this one red.
+      - name: Image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: https://github.com/LysergicWarp/LibHX.git#02226d5e831970dfa147d60c320d8fffa8c9b97a:tools/image
+          load: true
+          tags: hx/toolchain:gcc-16.2.0-binutils-2.47
+          cache-from: type=gha,scope=toolchain
+          cache-to: type=gha,scope=toolchain,mode=max,ignore-error=true
+
+      - name: Build
+        run: |
+          mkdir -p rig/build
+          docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" hx/toolchain:gcc-16.2.0-binutils-2.47 sh -c 'make blank && make saturn'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rig-saturn
+          path: |
+            rig/build/boot.bin
+            rig/build/payload.bin
+            rig/build/hang.bin
+          if-no-files-found: error
+          retention-days: 7
+
+  build-gateware:
+    needs: build-saturn
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: rig/image
+          target: synth
+          load: true
+          tags: dosei/rig-synth
+          cache-from: type=gha,scope=synth
+          cache-to: type=gha,scope=synth,mode=max,ignore-error=true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rig-saturn
+          path: rig/build
+
+      # boot.bin comes without what it was built from. With -o, make takes it as it is.
+      - name: FPGA CPU's program
+        run: docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-synth make -o build/boot.bin build/rig_cpu.hex
+
+      - name: Synthesis
+        run: docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-synth make -o build/boot.bin netlist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rig-gateware
+          path: rig/build/rig_cpu.hex
+          if-no-files-found: error
+          retention-days: 7
+
+  build-simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -47,29 +132,7 @@ jobs:
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      # The layers of each image are kept in the Actions cache. This image compiles GCC, which happens
-      # again when the commit changes or the cache has gone a week unused. A cache that fails to save
-      # makes the next run slower, not this one red.
-      - name: Toolchain image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: https://github.com/LysergicWarp/LibHX.git#02226d5e831970dfa147d60c320d8fffa8c9b97a:tools/image
-          load: true
-          tags: hx/toolchain:gcc-16.2.0-binutils-2.47
-          cache-from: type=gha,scope=toolchain
-          cache-to: type=gha,scope=toolchain,mode=max,ignore-error=true
-
-      - name: Synthesis image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: rig/image
-          target: synth
-          load: true
-          tags: dosei/rig-synth
-          cache-from: type=gha,scope=synth
-          cache-to: type=gha,scope=synth,mode=max,ignore-error=true
-
-      - name: Simulation image
+      - name: Image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: rig/image
@@ -79,25 +142,15 @@ jobs:
           cache-from: type=gha,scope=place
           cache-to: type=gha,scope=place,mode=max,ignore-error=true
 
-      - name: Programs for the Saturn
+      - name: Build
         run: |
           mkdir -p rig/build
-          docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" hx/toolchain:gcc-16.2.0-binutils-2.47 sh -c 'make blank && make saturn'
-
-      - name: Gateware
-        run: docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-synth make netlist
-
-      - name: Simulation
-        run: docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-place sh -c 'make -j"$(nproc)" sim EMULATOR=/src/emulator'
+          docker run --rm -v "$PWD:/src" -w /src/rig --user "$(id -u):$(id -g)" dosei/rig-place sh -c 'make -j"$(nproc)" sim EMULATOR=/src/emulator'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: simulation
+          name: rig-simulation
           path: |
-            rig/build/boot.bin
-            rig/build/payload.bin
-            rig/build/hang.bin
-            rig/build/rig_cpu.hex
             rig/build/rig_tb.vvp
             rig/build/small_queue.vvp
             rig/build/world.vpi
@@ -105,10 +158,10 @@ jobs:
           retention-days: 7
 
   simulation:
-    needs: build
+    needs: [build-saturn, build-gateware, build-simulation]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # A run shows every failure.
+    # A job each. One that fails does not stop the others, so a run shows every failure.
     strategy:
       fail-fast: false
       matrix:
@@ -130,8 +183,8 @@ jobs:
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      # The layers build saved.
-      - name: Simulation image
+      # The layers build-simulation saved.
+      - name: Image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: rig/image
@@ -142,7 +195,8 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: simulation
+          pattern: rig-*
+          merge-multiple: true
           path: rig/build
 
       - name: Run
