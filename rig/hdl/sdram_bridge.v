@@ -1,6 +1,6 @@
 `include "timescale.v"
 
-// wasca's bridge (fpga_firmware_lattice/hdl/sdram_bridge.v), changed for the rig:
+// wasca's bridge (fpga_firmware_lattice/hdl/sdram_bridge.v in github.com/hitomi2500/wasca), changed for the rig:
 // - Our own accesses and the refreshes keep out of the way of the Saturn's reads, which then meet the
 //   timing of a game's RAM cartridge ("room beside the Saturn").
 // - A write's data waits in a register until the SDRAM is free ("a write's data").

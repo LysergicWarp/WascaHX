@@ -2,7 +2,7 @@
 
 WascaHX is an experimental hard fork of [wasca][5], a multipurpose Sega Saturn cartridge. Both use a Lattice ECP5 FPGA with a PicoRV32 RISC-V soft CPU core ([`picorv32`][2]).
 
-**WascaHX does not run on actual hardware yet.** Its new gateware has run only in simulation. The board in `board/` does not have the USB chip that this gateware needs.
+**WascaHX does not run on actual hardware yet.** Its gateware has run only in simulation. The board in `board/` does not have the USB chip that this gateware needs.
 
 The goal is a cartridge that lets a PC control a Saturn over USB, with nobody at the console. The finished cartridge will let the PC do these tasks:
 
@@ -13,7 +13,7 @@ The goal is a cartridge that lets a PC control a Saturn over USB, with nobody at
 
 In simulation, the gateware already does all of these tasks except the restart. [Test rig](#test-rig) describes this gateware.
 
-The repository also has wasca's firmware, unchanged. The sections from [Quick Start](#quick-start) to [Troubleshooting](#troubleshooting) describe a wasca cartridge with that firmware. Such a cartridge can operate in these modes:
+WascaHX does not have wasca's own gateware or its RISC-V firmware. Both are in [wasca][5]. The sections from [Quick Start](#quick-start) to [Troubleshooting](#troubleshooting) describe a wasca cartridge that runs that gateware and firmware. Such a cartridge can operate in these modes:
 
 - Backup memory cartridge
 - RAM expansion cartridge
@@ -197,7 +197,7 @@ Try:
 
 # Test rig
 
-`rig/` holds a separate gateware that lets a PC run programs on a Saturn through the cartridge slot. The PC sends a program over USB and receives its output while the program runs.
+`rig/` holds the gateware. It lets a PC run programs on a Saturn through the cartridge slot. The PC sends a program over USB and receives its output while the program runs.
 
 The rig has run only in simulation. Its gateware needs an FT2232H USB chip, which the board in `board/` does not have. The pins for this chip in `rig/hdl/rig.lpf` are provisional. The rig does not use the SD card.
 
@@ -222,7 +222,7 @@ The monitor keeps a copy of a RAM cartridge's memory on the PC. It covers the 4 
 
 The writes wait for USB in a queue of 16,384. If the queue is full, the FPGA drops the write and sends its whole block later. The PC's copy of the block is out of date until then, and the FPGA does not report it.
 
-A game sets its own bus timing for a RAM cartridge, so its reads cannot wait for the PC's traffic. `rig/hdl/sdram_bridge.v` is therefore a changed copy of wasca's bridge. While the Saturn's read strobe is low, the bridge holds back the PC's accesses and the memory refreshes. They run right after a Saturn access instead.
+A game sets its own bus timing for a RAM cartridge, so its reads cannot wait for the PC's traffic. The SDRAM bridge, `rig/hdl/sdram_bridge.v`, started as wasca's bridge and is changed for these reads. While the Saturn's read strobe is low, the bridge holds back the PC's accesses and the memory refreshes. They run right after a Saturn access instead.
 
 The comments at the top of `commands.v`, `monitor.v`, and `sdram_bridge.v` in `rig/hdl/` describe the commands, the monitor's packets, and the changes to the bridge.
 
@@ -230,7 +230,8 @@ The comments at the top of `commands.v`, `monitor.v`, and `sdram_bridge.v` in `r
 
 | Folder | Contents |
 |---|---|
-| `rig/hdl/` | The gateware: the USB link, the commands, the output stream, and the RAM cartridge monitor, around a changed copy of wasca's `sdram_bridge.v` |
+| `rig/hdl/` | The gateware: the USB link, the commands, the output stream, the RAM cartridge monitor, and the SDRAM bridge, which started as wasca's |
+| `fpga_firmware_lattice/` | The files that the gateware uses from wasca: the PicoRV32 core, the PLL, two small modules, a model of the SDRAM, and `makehex.py` |
 | `rig/cpu/` | The program for the PicoRV32 CPU in the FPGA |
 | `rig/saturn/` | The start-up program and the ring buffer code |
 | `rig/sim/` | The simulation: the PC's script, the test programs, a simulated game, and a model of the USB chip |
