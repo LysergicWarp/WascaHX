@@ -1,5 +1,5 @@
 # The gateware's tools in two stages, a tag each:
-#   docker build --target synth -t dosei/rig-synth image      the FPGA CPU's compiler and yosys
+#   docker build --target synth -t dosei/rig-synth image      the FPGA CPU's compiler, yosys and Verilator
 #   docker build --target place -t dosei/rig-place image      nextpnr, and the simulation's tools
 #
 # yosys comes from Debian testing, for its GCC 15 beside it: the FPGA CPU's program has the start-up
@@ -11,7 +11,7 @@ FROM debian:forky-slim@sha256:bb5ddb306e3f22778718ecf5a431d5238d01301ff307429a3f
 RUN sed -i -e '/^URIs:/d' -e 's|^# http://snapshot|URIs: http://snapshot|' /etc/apt/sources.list.d/debian.sources \
  && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99snapshot \
  && apt-get update \
- && apt-get install -y --no-install-recommends make python3 yosys gcc-riscv64-unknown-elf \
+ && apt-get install -y --no-install-recommends make python3 yosys verilator gcc-riscv64-unknown-elf \
     picolibc-riscv64-unknown-elf \
  && rm -rf /var/lib/apt/lists/*
 # Only the C library's headers are used

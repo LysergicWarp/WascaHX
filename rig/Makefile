@@ -3,6 +3,7 @@
 #   make blank     zeros for the parts of the BIOS, before a make saturn without BIOS. The boot ROM does
 #                  not start the result, the simulation's stand-in does (any of these)
 #   make netlist   the FPGA CPU's program and the synthesised design (dosei/rig-synth)
+#   make lint      Verilator's checks of the gateware (dosei/rig-synth)
 #   make beetle    Beetle Saturn, which the simulation can run as its Saturn (dosei/beetle-build:trixie-1)
 #   make system    puts a US BIOS where Beetle looks for it
 #   make sim       the simulation (dosei/rig-place)
@@ -35,7 +36,7 @@ BEETLE_SOURCE := sim/beetle.cpp
 BEETLE_FLAGS := -DBEETLE -I$(BEETLE)/libretro-common/include -I$(BEETLE)/mednafen/ss/cart
 endif
 
-.PHONY: saturn blank netlist beetle sim system place bitstream
+.PHONY: saturn blank netlist lint beetle sim system place bitstream
 .DELETE_ON_ERROR:
 
 saturn: $(OUT)/boot.bin $(OUT)/payload.bin $(OUT)/hang.bin
@@ -79,9 +80,14 @@ $(OUT)/rig_cpu.hex: $(OUT)/rig_cpu.elf
 	$(RV)objcopy -O binary $< $(OUT)/rig_cpu.raw
 	python3 -I ../fpga_firmware_lattice/makehex.py $(OUT)/rig_cpu.raw 4096 > $@
 
+# Without -e, a register driven from two blocks is only a warning to yosys, which carries on
 $(OUT)/rig.json: $(RIG_HDL) $(WASCA_HDL) $(WASCA)/pll.v $(OUT)/rig_cpu.hex
-	cd $(OUT) && yosys -q -l yosys.log -p "read_verilog -I$(abspath $(WASCA)) \
+	cd $(OUT) && yosys -q -e 'conflicting drivers' -l yosys.log -p "read_verilog -I$(abspath $(WASCA)) \
 	    $(abspath $(RIG_HDL) $(WASCA_HDL) $(WASCA)/pll.v); synth_ecp5 -json rig.json -top rig_top; stat"
+
+lint:
+	verilator --lint-only -Wall --top-module rig_top -I$(WASCA) hdl/lint.vlt $(RIG_HDL) $(WASCA_HDL) \
+	    $(WASCA)/pll.v -v /usr/share/yosys/ecp5/cells_bb.v
 
 # The memory model looks every 0.5 ns whether a write's precharge is due. At each clock edge is enough,
 # if anything later, and saves most of the simulation's time.

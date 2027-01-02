@@ -161,7 +161,7 @@ module monitor #(
         WRITE = 3'd6,
         END = 3'd7;
 
-    localparam [6:0] MOST = 7'd102; // 510 bytes
+    localparam [DEPTH_BITS:0] MOST = 102; // 510 bytes
 
     reg [2:0] state;
     reg sends_block;
@@ -170,7 +170,7 @@ module monitor #(
     reg [2:0] index;
     reg [39:0] out;
 
-    wire [6:0] batch = (used > MOST) ? MOST : used[6:0];
+    wire [6:0] batch = (used > MOST) ? MOST[6:0] : used[6:0];
 
     wire block_busy, block_valid;
     wire [7:0] block_data;
@@ -236,7 +236,7 @@ module monitor #(
                 else if (used != 0) begin
                     sends_block <= 0;
                     left <= batch;
-                    size <= {batch, 2'd0} + batch;
+                    size <= {batch, 2'd0} + {2'd0, batch};
                     state <= WANT;
                 end
 

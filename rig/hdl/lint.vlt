@@ -1,0 +1,41 @@
+// What make lint does not count. Any other warning fails it.
+`verilator_config
+
+// Wasca's sources as they are, PicoRV32 among them, and yosys's list of the ECP5's parts. Verilator
+// does not apply this to most warnings in pulsesync.v and sniff_fifo.v, which end without a newline.
+lint_off -file "*fpga_firmware_lattice/*"
+lint_off -file "*/cells_bb.v"
+
+// Those two have registers with an initial value and no reset, which is fine on an FPGA. The rule needs
+// a -match to apply to them.
+lint_off -rule PROCASSINIT -file "*fpga_firmware_lattice/*" -match "*"
+
+// Outputs left open on purpose
+lint_off -rule PINCONNECTEMPTY -file "*rig_core.v" -match "*'trap'*"
+lint_off -rule PINCONNECTEMPTY -file "*rig_core.v" -match "*'mem_instr'*"
+lint_off -rule PINCONNECTEMPTY -file "*rig_core.v" -match "*'wishbone_sdram_stall_o'*"
+lint_off -rule PINCONNECTEMPTY -file "*rig_core.v" -match "*'wishbone_regs_stall_o'*"
+lint_off -rule PINCONNECTEMPTY -file "*rig_core.v" -match "*'sdram_debug'*"
+lint_off -rule PINCONNECTEMPTY -file "*sdram_bridge.v" -match "*'empty'*"
+
+// Ports of PicoRV32 for what it is built without
+lint_off -rule PINMISSING -file "*rig_core.v" -match "*'mem_la_*'*"
+lint_off -rule PINMISSING -file "*rig_core.v" -match "*'pcpi_*'*"
+lint_off -rule PINMISSING -file "*rig_core.v" -match "*'trace_*'*"
+lint_off -rule PINMISSING -file "*rig_core.v" -match "*'irq'*"
+lint_off -rule PINMISSING -file "*rig_core.v" -match "*'eoi'*"
+
+// Halves and address bits with no use
+lint_off -rule UNUSEDSIGNAL -file "*rig_core.v" -match "*'bridge_read_data'?31:16?*"
+lint_off -rule UNUSEDSIGNAL -file "*rig_core.v" -match "*'cpu_address'?31:29,1:0?*"
+
+// Ports the bridge has from Wasca and does not use, and bits its buses have to spare
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_sdram_cyc_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_sdram_stb_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_regs_cyc_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_regs_stb_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'saturn_reset'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'reset'*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_regs_address'?25:4?*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_sdram_pending_address'?25?*"
+lint_off -rule UNUSEDSIGNAL -file "*sdram_bridge.v" -match "*'wishbone_sdram_pending_data'?31:16?*"
