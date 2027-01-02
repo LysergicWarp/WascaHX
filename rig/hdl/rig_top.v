@@ -52,18 +52,18 @@ module rig_top (
     output wire i2s_dout
 );
 
-    wire clk_50;
-    wire clk_133;
+    wire clk_48;
+    wire clk_145;
 
-    pll_25_133 pll (
+    pll_25_145 pll (
         .clk_in_25(clk_25),
-        .clk_out_50(clk_50),
-        .clk_out_133(clk_133)
+        .clk_out_48(clk_48),
+        .clk_out_145(clk_145)
     );
 
     rig_core core (
-        .clock(clk_50),
-        .sdram_clock(clk_133),
+        .clock(clk_48),
+        .sdram_clock(clk_145),
         .led(led),
         .saturn_reset_n(saturn_reset_n),
 

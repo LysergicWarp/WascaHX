@@ -1,6 +1,6 @@
 `include "timescale.v"
 
-// The bus to the FT2232H's channel A in asynchronous 245 FIFO mode, at 50 MHz. Timing is the
+// The bus to the FT2232H's channel A in asynchronous 245 FIFO mode, at 48.33 MHz. Timing is the
 // datasheet's (FT_000061 v2.6, Table 4.2): strobes of 30 ns at least, data 14 ns after RD#
 // falls, RXF# and TXE# answering a strobe within 14 ns and then staying high for 49 ns at least.
 //

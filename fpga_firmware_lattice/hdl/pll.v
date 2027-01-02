@@ -1,12 +1,12 @@
 `include "timescale.v"
 
-// 6/16/16/3 = 50 / 133.33 mhz
-// 6/17/17/3 = 50 / 141.68 mhz
-// 7/20/20/3 = 58.34 / 143.10 mhz
-// 8/23/23/4 = 50 / 143.75 mhz
-// 10/29/29/5 = 50 / 145 mhz
+// 145 MHz and a third of it, 48.33 MHz, from 25 MHz. The VCO runs at 725 MHz. The third output is
+// 25 MHz and only closes the loop, which keeps the phase detector at 25 MHz. The dividers, phases
+// and tied inputs are those Lattice Diamond 3.14 generates for these frequencies.
 
-module pll_25_133(input clk_in_25, output clk_out_50, output clk_out_133);
+module pll_25_145(input clk_in_25, output clk_out_48, output clk_out_145);
+    wire feedback;
+
     (* ICP_CURRENT="6" *) (* LPF_RESISTOR="16" *) (* MFG_ENABLE_FILTEROPAMP="1" *) (* MFG_GMCREF_SEL="2" *)
     EHXPLLL #(
         .PLLRST_ENA("DISABLED"),
@@ -15,27 +15,40 @@ module pll_25_133(input clk_in_25, output clk_out_50, output clk_out_133);
         .DPHASE_SOURCE("DISABLED"),
         .CLKOP_FPHASE(0),
         .CLKOP_CPHASE(4),
+        .CLKOS_FPHASE(0),
+        .CLKOS_CPHASE(14),
+        .CLKOS2_FPHASE(0),
+        .CLKOS2_CPHASE(28),
         .OUTDIVIDER_MUXA("DIVA"),
+        .OUTDIVIDER_MUXB("DIVB"),
+        .OUTDIVIDER_MUXC("DIVC"),
         .CLKOP_ENABLE("ENABLED"),
         .CLKOS_ENABLE("ENABLED"),
-        .CLKOP_DIV(10),
-        .CLKOS_DIV(29),
-        .CLKFB_DIV(29),
-        .CLKI_DIV(5),
-        .FEEDBK_PATH("CLKOP")
+        .CLKOS2_ENABLE("ENABLED"),
+        .CLKOP_DIV(5),
+        .CLKOS_DIV(15),
+        .CLKOS2_DIV(29),
+        .CLKFB_DIV(1),
+        .CLKI_DIV(1),
+        .FEEDBK_PATH("CLKOS2")
     ) pll_i (
         .CLKI(clk_in_25),
-        .CLKFB(clk_out_133),
-        .CLKOP(clk_out_133),
-        .CLKOS(clk_out_50),
+        .CLKFB(feedback),
+        .CLKOP(clk_out_145),
+        .CLKOS(clk_out_48),
+        .CLKOS2(feedback),
         .RST(1'b0),
         .STDBY(1'b0),
         .PHASESEL0(1'b0),
         .PHASESEL1(1'b0),
         .PHASEDIR(1'b0),
         .PHASESTEP(1'b0),
+        .PHASELOADREG(1'b0),
         .PLLWAKESYNC(1'b0),
-        .ENCLKOP(1'b0)
+        .ENCLKOP(1'b0),
+        .ENCLKOS(1'b0),
+        .ENCLKOS2(1'b0),
+        .ENCLKOS3(1'b0)
     );
 endmodule
 

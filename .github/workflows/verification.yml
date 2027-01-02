@@ -206,7 +206,7 @@ jobs:
             echo '| Seed | Clock in MHz | Reaches 145 MHz |'
             echo '| ---: | ---: | --- |'
             for seed in $(seq 12); do
-              clock=$(sed -nE "s/.*clk_133': +([0-9.]+) MHz.*/\1/p" "seed_$seed.log" | tail -n 1) || true
+              clock=$(sed -nE "s/.*clk_145': +([0-9.]+) MHz.*/\1/p" "seed_$seed.log" | tail -n 1) || true
               if [ -e "seed_$seed.config" ]; then reaches=yes; else reaches=no; fi
               echo "| $seed | ${clock:-none} | $reaches |"
             done
