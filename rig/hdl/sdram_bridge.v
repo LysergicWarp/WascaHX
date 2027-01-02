@@ -6,6 +6,8 @@
 // - A write's data waits in a register until the SDRAM is free ("a write's data").
 // - Each write to CS0 is shown to the monitor (monitor.v).
 // - A refresh has one stage, and comes before our own accesses.
+// - The sniffer's data is set with <=, so a simulation records the same blocks as the hardware.
+// - Internal signals that nothing used are gone.
 
 `define DIR_NONE 0
 `define DIR_WRITE 1
@@ -212,15 +214,13 @@ module sdram_bridge (
 	wire [31:0] wishbone_sdram_readdata;
 	assign wishbone_sdram_data_o = wishbone_sdram_readdata;
 	wire wishbone_sdram_write = wishbone_sdram_we_i;
-	wire wishbone_sdram_read = wishbone_sdram_sel_i && ~wishbone_sdram_we_i;
+	wire wishbone_sdram_read = (wishbone_sdram_sel_i != 0) && ~wishbone_sdram_we_i;
 	reg wishbone_sdram_readdatavalid;
 	initial wishbone_sdram_readdatavalid = 0;
 	//reg wishbone_sdram_readdatavalid_toggle;
 	//initial wishbone_sdram_readdatavalid_toggle = 0;
 	//reg wishbone_sdram_readdatavalid_toggle_d1;
 	//initial wishbone_sdram_readdatavalid_toggle_d1 = 0;
-	reg wishbone_sdram_waitrequest;
-	initial wishbone_sdram_waitrequest = 0;
 	assign wishbone_sdram_stall_o = 0;//not supported by toplevel
 	wire [1:0] wishbone_sdram_byteenable = wishbone_sdram_sel_i[1:0];
 	
@@ -235,26 +235,10 @@ module sdram_bridge (
 	wire [15:0] sdram_dq_in;
 	wire [15:0] sdram2_dq_in;
 	assign sdram_dq = (sdram_dq_oe) ? sdram_dq_out : {16{1'bZ}};
-	reg [15:0] sdram_dq_in_dummy_pipeline1;
-	reg [15:0] sdram_dq_in_dummy_pipeline2;
-	always @(posedge sdram_clk) sdram_dq_in_dummy_pipeline1 <= sdram_dq;
-	always @(posedge sdram_clk) sdram_dq_in_dummy_pipeline2 <= sdram_dq_in_dummy_pipeline1;
 	assign sdram_dq_in = sdram_dq;
 	assign sdram2_dq = (sdram2_dq_oe) ? sdram2_dq_out : {16{1'bZ}};
-    reg [15:0] sdram2_dq_in_dummy_pipeline1;
-	reg [15:0] sdram2_dq_in_dummy_pipeline2;
-	always @(posedge sdram_clk) sdram2_dq_in_dummy_pipeline1 <= sdram2_dq;
-	always @(posedge sdram_clk) sdram2_dq_in_dummy_pipeline2 <= sdram2_dq_in_dummy_pipeline1;
 	assign sdram2_dq_in = sdram2_dq;
 	
-	reg [24:1] abus_address_ms;
-	initial abus_address_ms = 0;
-	reg [24:1] abus_address_buf;
-	initial abus_address_buf = 0;
-	reg [15:0] abus_data_ms;
-	initial abus_data_ms = 0;
-	reg [15:0] abus_data_buf;
-	initial abus_data_buf = 0;
 	reg [2:0] abus_chipselect_ms;
 	initial abus_chipselect_ms = 0;
 	reg [2:0] abus_chipselect_buf;
@@ -267,33 +251,12 @@ module sdram_bridge (
 	initial abus_write_ms = 0;
     reg [1:0] abus_write_buf;
 	initial abus_write_buf = 0;
-    reg abus_read_buf2;
-	initial abus_read_buf2 = 0;
-    reg abus_read_buf3;
-	initial abus_read_buf3 = 0;
-    reg abus_read_buf4;
-	initial abus_read_buf4 = 0;
-    reg abus_read_buf5;
-	initial abus_read_buf5 = 0;
-    reg abus_read_buf6;
-	initial abus_read_buf6 = 0;
-    reg abus_read_buf7;
-	initial abus_read_buf7 = 0;
-    reg [1:0] abus_write_buf2;
-	initial abus_write_buf2 = 0;
     reg [2:0] abus_chipselect_buf2;
 	initial abus_chipselect_buf2 = 0;
-    wire abus_read_pulse;
-    wire [1:0] abus_write_pulse;
     wire [2:0] abus_chipselect_pulse;
     wire abus_read_pulse_off;
     wire [1:0] abus_write_pulse_off;
     wire [2:0] abus_chipselect_pulse_off;
-    wire abus_anypulse; 
-    reg abus_anypulse2;
-    initial abus_anypulse2 = 0;
-    reg abus_anypulse3; 
-    initial abus_anypulse3 = 0;
     wire abus_anypulse_off; 
     wire abus_cspulse; 
     reg abus_cspulse2;
@@ -377,13 +340,9 @@ module sdram_bridge (
     reg access_ready;
 
     reg [15:0] sdram_datain_latched;
-    reg [15:0] sdram2_datain_latched; 
 
     reg wishbone_sdram_reset_pending_sdram;
-    wire wishbone_sdram_reset_pending_mcu;
-    reg wishbone_sdram_read_pending_mcu;
     reg wishbone_sdram_read_pending_sdram;
-    reg wishbone_sdram_write_pending_mcu;
     reg wishbone_sdram_write_pending_sdram;
     reg [25:0] wishbone_sdram_pending_address; 
     reg [31:0] wishbone_sdram_pending_data; 
@@ -396,22 +355,15 @@ module sdram_bridge (
     reg wishbone_regs_readdatavalid_p1;
 
     //reg [7:0] counter_filter_control; 
-    reg counter_reset;
     reg counter_count_read;
     reg counter_count_write;
     //reg [31:0] counter_value; 
     reg [7:0] sniffer_filter_control; 
     reg [15:0] sniffer_data_in; 
-    reg [15:0] sniffer_data_in_p1; 
-    wire [15:0] sniffer_data_out; 
-    reg [15:0] sniffer_prefifo; 
-    reg sniffer_prefifo_full; 
+    wire [15:0] sniffer_data_out;
     reg sniffer_data_write;
-    reg sniffer_data_ack;
-    wire [9:0] sniffer_fifo_content_size; 
-    wire sniffer_fifo_empty;
+    wire [9:0] sniffer_fifo_content_size;
     wire sniffer_fifo_full;
-    reg [15:0] sniffer_last_active_block; 
     reg sniffer_pending_set; 
     reg sniffer_pending_reset; 
     reg sniffer_pending_flag; 
@@ -425,7 +377,6 @@ module sdram_bridge (
     reg mapper_read_enable;
 
     reg [2:0] my_little_transaction_dir;
-    reg [3:0] wasca_mode;
     reg [14:0] sdram_mode;
     
 // synopsys translate_off
@@ -454,12 +405,9 @@ module sdram_bridge (
         access_ready = 0;
         game_write_toggle = 0;
         sdram_datain_latched = 0;
-        sdram2_datain_latched = 0;
-    
+
         wishbone_sdram_reset_pending_sdram = 0;
-        wishbone_sdram_read_pending_mcu = 0;
         wishbone_sdram_read_pending_sdram = 0;
-        wishbone_sdram_write_pending_mcu = 0;
         wishbone_sdram_write_pending_sdram = 0;
         wishbone_sdram_pending_address = 0;
         wishbone_sdram_pending_data = 0;
@@ -472,19 +420,13 @@ module sdram_bridge (
         wishbone_regs_readdatavalid_p1 = 0;
     
         //counter_filter_control = 0;
-        counter_reset = 0;
         counter_count_read = 0;
         counter_count_write = 0;
         //counter_value = 0;
     
         sniffer_filter_control = 0;
         sniffer_data_in = 0;
-        sniffer_data_in_p1 = 0;
-        sniffer_prefifo = 0;
-        sniffer_prefifo_full = 0;
         sniffer_data_write = 0;
-        sniffer_data_ack = 0;
-        sniffer_last_active_block = 0;
         sniffer_pending_set = 0;
         sniffer_pending_reset = 0;
         sniffer_pending_flag = 0;
@@ -497,7 +439,6 @@ module sdram_bridge (
         mapper_read_enable = 0;
     
         my_little_transaction_dir = 0;
-        wasca_mode = 0;
         sdram_mode = SDRAM_INIT0;
         sdram_debug = 0;
     end
@@ -512,29 +453,16 @@ module sdram_bridge (
 	
 	//abus transactions are async, so first we must latch incoming signals to get rid of metastability
 	//1st stage
-	always @(posedge sdram_clock) abus_address_ms <= abus_address;
-	always @(posedge sdram_clock) abus_data_ms <= abus_data;
 	always @(posedge sdram_clock) abus_chipselect_ms <= abus_chipselect; //work only with CS1 for now
 	always @(posedge sdram_clock) abus_read_ms <= abus_read;
 	always @(posedge sdram_clock) abus_write_ms <= abus_write;
     //2nd stage
-	always @(posedge sdram_clock) abus_address_buf <= abus_address_ms;
-	always @(posedge sdram_clock) abus_data_buf <= abus_data_ms;
 	always @(posedge sdram_clock) abus_chipselect_buf <= abus_chipselect_ms;
 	always @(posedge sdram_clock) abus_read_buf <= abus_read_ms;
 	always @(posedge sdram_clock) abus_write_buf <= abus_write_ms;
 		
-	//abus read/write latch
-	always @(posedge sdram_clock) abus_write_buf2 <= abus_write_buf;
-	always @(posedge sdram_clock) abus_read_buf2 <= abus_read_buf;
-	always @(posedge sdram_clock) abus_read_buf3 <= abus_read_buf2;
-	always @(posedge sdram_clock) abus_read_buf4 <= abus_read_buf3;
-	always @(posedge sdram_clock) abus_read_buf5 <= abus_read_buf4;
-	always @(posedge sdram_clock) abus_read_buf6 <= abus_read_buf5;
-	always @(posedge sdram_clock) abus_read_buf7 <= abus_read_buf6;
+	//abus chipselect delays
 	always @(posedge sdram_clock) abus_chipselect_buf2 <= abus_chipselect_buf;
-	always @(posedge sdram_clock) abus_anypulse2 <= abus_anypulse;
-	always @(posedge sdram_clock) abus_anypulse3 <= abus_anypulse2;
 	always @(posedge sdram_clock) abus_cspulse2 <= abus_cspulse;
 	always @(posedge sdram_clock) abus_cspulse3 <= abus_cspulse2;
 	always @(posedge sdram_clock) abus_cspulse4 <= abus_cspulse3;
@@ -542,16 +470,12 @@ module sdram_bridge (
 	always @(posedge sdram_clock) abus_cspulse6 <= abus_cspulse5;
 	always @(posedge sdram_clock) abus_cspulse7 <= abus_cspulse6;
 	
-	//abus write/read pulse is a falling edge since read and write signals are negative polarity
-	assign abus_write_pulse = abus_write_buf & ~abus_write_ms;
-	assign abus_read_pulse = abus_read_buf & ~abus_read_ms;
+	//abus chipselect pulse is a falling edge since chipselect is negative polarity
 	assign abus_chipselect_pulse = abus_chipselect_buf & ~abus_chipselect_ms;
 	assign abus_write_pulse_off = abus_write_ms & ~abus_write_buf;
 	assign abus_read_pulse_off = abus_read_ms & ~abus_read_buf;
 	assign abus_chipselect_pulse_off = abus_chipselect_ms & ~abus_chipselect_buf;
 	
-	assign abus_anypulse = abus_write_pulse[0] || abus_write_pulse[1] || abus_read_pulse || 
-				abus_chipselect_pulse[0] || abus_chipselect_pulse[1] || abus_chipselect_pulse[2];
 	assign abus_anypulse_off = abus_write_pulse_off[0] || abus_write_pulse_off[1] || abus_read_pulse_off || 
 				abus_chipselect_pulse_off[0] || abus_chipselect_pulse_off[1] || abus_chipselect_pulse_off[2];
 	assign abus_cspulse = abus_chipselect_pulse[0] || abus_chipselect_pulse[1] || abus_chipselect_pulse[2];
@@ -573,30 +497,30 @@ module sdram_bridge (
 	//mapper write enable decode
 	always @(posedge sdram_clock)
 	   if (~abus_chipselect_buf[0])
-	       mapper_write_enable <= REG_MAPPER_WRITE[$unsigned(abus_address_latched[24:20])];
+	       mapper_write_enable <= REG_MAPPER_WRITE[{1'b0,abus_address_latched[24:20]}];
 	   else if (~abus_chipselect_buf[1])
-	       mapper_write_enable <= REG_MAPPER_WRITE[32+$unsigned(abus_address_latched[23:20])];
+	       mapper_write_enable <= REG_MAPPER_WRITE[{2'b10,abus_address_latched[23:20]}];
 	   else if (~abus_chipselect_buf[2])
 	       mapper_write_enable <= REG_MAPPER_WRITE[48];
 	   
     //mapper read enable decode
 	always @(posedge sdram_clock)
 	   if (~abus_chipselect_buf[0])
-	       mapper_read_enable <= REG_MAPPER_READ[$unsigned(abus_address_latched[24:20])];
+	       mapper_read_enable <= REG_MAPPER_READ[{1'b0,abus_address_latched[24:20]}];
 	   else if (~abus_chipselect_buf[1])
-	       mapper_read_enable <= REG_MAPPER_READ[32+$unsigned(abus_address_latched[23:20])];
+	       mapper_read_enable <= REG_MAPPER_READ[{2'b10,abus_address_latched[23:20]}];
 	   else if (~abus_chipselect_buf[2])
 	       mapper_read_enable <= REG_MAPPER_READ[48];
 	
 	//latch transaction direction
 	always @(posedge sdram_clock)
 	   if ( abus_cspulse3 && ( (~abus_write_buf[0]) || (~abus_write_buf[1]) ) && mapper_write_enable)
-	       my_little_transaction_dir <= 2'd`DIR_WRITE;
+	       my_little_transaction_dir <= 3'd`DIR_WRITE;
 	   //a write's strobe rises together with CS, so the last direction must not stay on into the next access
 	   else if (abus_cspulse)
-	       my_little_transaction_dir <= (~abus_read_buf) ? 2'd`DIR_READ : 2'd`DIR_NONE;
+	       my_little_transaction_dir <= (~abus_read_buf) ? 3'd`DIR_READ : 3'd`DIR_NONE;
 	   else if (abus_anypulse_off && ~abus_cspulse_off) //ending anything but not cs
-	       my_little_transaction_dir <= 2'd`DIR_NONE;
+	       my_little_transaction_dir <= 3'd`DIR_NONE;
 
 	//latch chipselect number
 	always @(posedge sdram_clock)
@@ -669,18 +593,12 @@ module sdram_bridge (
 	    if ( abus_cs0_regs_write && (abus_address_latched[4:1] == {1'h1,3'h1}) )
 	           sdram_debug <= abus_data_in[7:4];
 	
-	assign abus_data_in = abus_data;//abus_data_buf;
+	assign abus_data_in = abus_data;
 	assign abus_data = abus_direction_internal ? abus_data_out : {16{1'bZ}};
 
 	//wishbone regs read interface
 	always @(posedge clock) wishbone_regs_readdatavalid_p1 <= wishbone_regs_read;
 
-	always @(posedge clock)
-	   if ( (wishbone_regs_read) && (wishbone_regs_address[3:0] == 4'h5) )
-	       sniffer_data_ack <= 1'b1;
-       else
-           sniffer_data_ack <= 0;
-	
 	always @(posedge clock)
 	   if (wishbone_regs_read)
 	       case (wishbone_regs_address[3:0])
@@ -689,15 +607,15 @@ module sdram_bridge (
 	           4'h2 : wishbone_regs_readdata <= {16'b0,REG_MODE};
 	           4'h3 : wishbone_regs_readdata <= {16'b0,REG_HWVER};
 	           //SWVER is write-only 4'h4 : wishbone_regs_readdata <= {16'b0,REG_SWVER};
-	           4'h5 : wishbone_regs_readdata <= sniffer_data_out;
+	           4'h5 : wishbone_regs_readdata <= {16'b0,sniffer_data_out};
 	           //4'h6 : wishbone_regs_readdata <= {24'h0, counter_filter_control};//disabled for now
 	           //4'h7 : wishbone_regs_readdata <= counter_value[31:0];//disabled for now
-	           4'h8 : wishbone_regs_readdata <= {4'h0, sniffer_fifo_full, sniffer_fifo_content_size, 8'h0, sniffer_filter_control};
+	           4'h8 : wishbone_regs_readdata <= {5'h0, sniffer_fifo_full, sniffer_fifo_content_size, 8'h0, sniffer_filter_control};
 	           4'h9 : wishbone_regs_readdata <= REG_MAPPER_READ[31:0];
 	           4'ha : wishbone_regs_readdata <= REG_MAPPER_READ[63:32];
 	           4'hb : wishbone_regs_readdata <= REG_MAPPER_WRITE[31:0];
 	           4'hc : wishbone_regs_readdata <= REG_MAPPER_WRITE[63:32];
-	           //D is counter reset
+	           //D is unused
 	           4'he : wishbone_regs_readdata <= {31'b0,REG_RAM_1M_ALIASING};
 	           4'hf : wishbone_regs_readdata <= {16'b0,REG_ID};
 	           default : wishbone_regs_readdata <= {16'b0,REG_HWVER}; //to simplify mux
@@ -706,20 +624,14 @@ module sdram_bridge (
 	always @(posedge clock) wishbone_regs_readdatavalid <= wishbone_regs_readdatavalid_p1;
 	
 	//wishbone regs write interface
-	always @(posedge clock)
-	   if ( (wishbone_regs_write) && (wishbone_regs_address[3:0] == 4'hd) )
-	       counter_reset <= 1'b1;
-       else
-           counter_reset <= 0;
-           
     always @(posedge clock)
 	   if (wishbone_regs_write)
 	       case (wishbone_regs_address[3:0])
-	           4'h0 : REG_PCNTR <= wishbone_regs_writedata;
+	           4'h0 : REG_PCNTR <= wishbone_regs_writedata[15:0];
 	           //REG_FSCNTRL is readonly here
 	           //REG_MODE is readonly here
 	           //REG_HWVER is readonly
-	           4'h4 : REG_SWVER <= wishbone_regs_writedata;
+	           4'h4 : REG_SWVER <= wishbone_regs_writedata[15:0];
 	           //sniffer_data_out is readonly
 	           //4'h6 : counter_filter_control <= wishbone_regs_writedata[7:0];//disabled for now
 	           //counter_value is readonly
@@ -728,9 +640,10 @@ module sdram_bridge (
 	           4'ha : REG_MAPPER_READ[63:32] <= wishbone_regs_writedata;
 	           4'hb : REG_MAPPER_WRITE[31:0] <= wishbone_regs_writedata;
 	           4'hc : REG_MAPPER_WRITE[63:32] <= wishbone_regs_writedata;
-	           //D is counter reset
+	           //D is unused
 	           4'he : REG_RAM_1M_ALIASING <= wishbone_regs_writedata[0];
-	           4'hf : REG_ID <= wishbone_regs_writedata;
+	           4'hf : REG_ID <= wishbone_regs_writedata[15:0];
+	           default : ;
 	       endcase
 
 	//wishbone regs interface is only regs, so always ready to write.
@@ -739,20 +652,7 @@ module sdram_bridge (
 	//---------------------- sdram wishbone interface -------------------
 	
 		       
-	pulsesync wishbone_sdram_reset_pending_sync (
-	   .src_clk(sdram_clock),
-	   .src_pulse(wishbone_sdram_reset_pending_sdram),
-	   .dst_clk(clock),
-	   .dst_pulse(wishbone_sdram_reset_pending_mcu)
-	);
-	
 	//to talk to sdram interface, wishbone requests are latched until sdram is ready to process them
-	always @(posedge clock)
-	   if (wishbone_sdram_reset_pending_mcu)
-	       wishbone_sdram_read_pending_mcu <= 0;
-	   else if (wishbone_sdram_read)
-	       wishbone_sdram_read_pending_mcu <= 1'b1;
-	       
     always @(posedge sdram_clock) wishbone_sdram_read_ff1 <= wishbone_sdram_read;
     always @(posedge sdram_clock) wishbone_sdram_read_ff2 <= wishbone_sdram_read_ff1;
 	
@@ -762,12 +662,6 @@ module sdram_bridge (
 	   else if (wishbone_sdram_read_ff1 && ~wishbone_sdram_read_ff2)
 	       wishbone_sdram_read_pending_sdram <= 1'b1;	
 	       
-	always @(posedge clock)
-	   if (wishbone_sdram_reset_pending_mcu)
-	       wishbone_sdram_write_pending_mcu <= 0;
-	   else if (wishbone_sdram_write)
-	       wishbone_sdram_write_pending_mcu <= 1'b1;
-
     always @(posedge sdram_clock) wishbone_sdram_write_ff1 <= wishbone_sdram_write;
     always @(posedge sdram_clock) wishbone_sdram_write_ff2 <= wishbone_sdram_write_ff1;
 
@@ -813,7 +707,7 @@ module sdram_bridge (
 	//------------------------------ SDRAM stuff ---------------------------------------
 	
 	// abus pending flag.
-	//	abus_anypulse might appear up to 3-4 times at transaction start, so we shouldn't issue ack until at least 3-4 cycles from the start
+	//	pulses might appear up to 3-4 times at transaction start, so we shouldn't issue ack until at least 3-4 cycles from the start
 	always @(posedge sdram_clock)
 	   if (abus_cspulse2) begin
 	       // synopsys translate_off
@@ -1028,7 +922,6 @@ module sdram_bridge (
                 sdram2_ras_n <= 1'b1;
                 sdram2_dqm <= 2'b00;
                 wishbone_sdram_readdatavalid <= 0;
-                wishbone_sdram_waitrequest <= 1'b1;
                 wishbone_sdram_reset_pending_sdram <= 0;
                 // in idle mode we should check if any of the events occured:
 				// 1) abus transaction detected - priority 0
@@ -1214,7 +1107,6 @@ module sdram_bridge (
 				sdram_wait_counter <= sdram_wait_counter - 3'b1;
                 if (sdram_wait_counter == 0) begin
                     sdram_mode <= SDRAM_IDLE;
-                    wishbone_sdram_waitrequest <= 0;//single active cycle
                     wishbone_sdram_reset_pending_sdram <= 1'b1;
                     wishbone_sdram_readdatavalid <= 1'b1;
                 end
@@ -1238,7 +1130,6 @@ module sdram_bridge (
                     sdram2_dq_oe <= 0;
                     sdram_dqm <= 2'b00;
                     sdram2_dqm <= 2'b00;
-                    wishbone_sdram_waitrequest <= 0;//single active cycle
 					wishbone_sdram_reset_pending_sdram <= 0;
                 end
             end
@@ -1416,7 +1307,7 @@ module sdram_bridge (
         else
             sniffer_pending_timeout <= sniffer_pending_timeout_counter[17] && ~sniffer_pending_timeout_counter[0];//20
     
-    always @(posedge sdram_clock) sniffer_data_in = sniffer_pending_block;
+    always @(posedge sdram_clock) sniffer_data_in <= sniffer_pending_block;
         
     //if we have a pending request, and it's for a different block, fill prefifo
     /*always @(posedge sdram_clock) sniffer_pending_reset <= ((sniffer_pending_flag) && (sniffer_pending_block != sniffer_last_active_block)) ? 1'b0 : 0;
@@ -1468,9 +1359,9 @@ module sdram_bridge (
 	sniff_fifo sniff_fifo_inst (
 		.clock(sdram_clock),
 		.data(sniffer_data_in),
-		.rdreq(wishbone_regs_read_sniffer_pulse),//sniffer_data_ack),
+		.rdreq(wishbone_regs_read_sniffer_pulse),
 		.wrreq(sniffer_data_write),
-		.empty(sniffer_fifo_empty),
+		.empty(),
 		.full(sniffer_fifo_full),
 		.q(sniffer_data_out),
 		.usedw(sniffer_fifo_content_size)
